@@ -7,6 +7,12 @@ export const portfolioItems = [
     description: 'Design agency website',
   },
   {
+    link: '/portfolio/alcove',
+    text: 'alcove',
+    image: '/alcovemain.png',
+    description: 'Social network for book lovers',
+  },
+  {
     link: '/portfolio/blobui',
     text: 'BlobUI',
     image:
@@ -26,13 +32,6 @@ export const portfolioItems = [
     image:
       'https://github.com/smllns/FE-Interview-Hub/blob/main/public/questions.png?raw=true',
     description: 'FE interview preparation platform',
-  },
-  {
-    link: '/portfolio/moodflow',
-    text: 'MoodFlow',
-    image:
-      'https://github.com/smllns/smllns_portfolio/blob/main/public/moodauth.png?raw=true',
-    description: 'Mood tracking app',
   },
   {
     link: '/portfolio/crumb-bakery',

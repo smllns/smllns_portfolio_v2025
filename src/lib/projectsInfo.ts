@@ -7,8 +7,8 @@ export const portfolioItems = [
     description:
       'Lunera is a sleek and minimalistic website for a creative design agency. Built with a focus on visual storytelling and smooth motion, it combines elegant typography, dynamic layouts, and seamless transitions to showcase the agency’s portfolio in an immersive way.',
     link: 'https://lunera.studio/',
-    more: ['/portfolio/film-club', '/portfolio/blobui'],
-    moreImgs: ['/filmabout2.png', '/blobMain.png'],
+    more: ['/portfolio/alcove', '/portfolio/blobui'],
+    moreImgs: ['/alcovemain.png', '/blobMain.png'],
 
     features: [
       {
@@ -134,8 +134,8 @@ export const portfolioItems = [
     description:
       'Film Club is a personal movie collection site where users can explore curated film lists with striking visuals. Designed for film enthusiasts, it offers interactive transitions, poster galleries, and a cinematic atmosphere inspired by classic and modern cinema.',
     link: 'https://smllns-film-club.vercel.app/',
-    more: ['/portfolio/lunera', '/portfolio/blobui'],
-    moreImgs: ['/luneramain2.png', '/blobMain.png'],
+    more: ['/portfolio/alcove', '/portfolio/blobui'],
+    moreImgs: ['/alcovemain.png', '/blobMain.png'],
     features: [
       {
         title: 'Visual Experience + Intro',
@@ -252,138 +252,158 @@ export const portfolioItems = [
     ],
   },
   {
-    slug: 'moodflow',
-    text: 'MoodFlow',
-    image: '/moodmain2.png',
-    aboutPics: ['/moodabout2.png', '/moodabout1.png', '/moodabout3.png'],
-    more: ['/portfolio/lunera', '/portfolio/blobui'],
-    moreImgs: ['/luneramain2.png', '/blobMain.png'],
+    slug: 'alcove',
+    text: 'alcove',
+    image: '/alcovemain.png',
+    aboutPics: ['/alcoveabout1.jpg', '/alcoveabout2.jpg', '/alcoveabout3.jpg'],
+    more: ['/portfolio/blobui', '/portfolio/lunera'],
+    moreImgs: ['/blobMain.png', '/luneramain2.png'],
 
     description:
-      'MoodFlow is a simple and beautiful mood tracking web app designed to help users visualize emotional patterns over time. It features a clean, soft color palette and intuitive UX that make self-reflection both calm and engaging.',
-    link: 'https://moodflow-by-smllns.vercel.app/',
+      'alcove is a social network for book lovers: your library, what friends are reading, lists to share. I built it because Goodreads never felt like a place I wanted to spend time in. It also has what Goodreads doesn’t: Places, showing where each book lives at home, and much richer reading stats.',
+    link: 'https://alcove-books.vercel.app/',
     features: [
       {
-        title: 'Mood Tracking',
+        title: 'Library as a Sky of Stars',
         description:
-          'Log your mood for each day and track emotional patterns over time for better self-awareness and reflection.',
+          'Every book is a star you can drag and zoom through, or switch to a grid or list. Covers fly from the shelf to the book’s page and back.',
       },
       {
-        title: 'Interactive Charts',
+        title: 'Reading Journal',
         description:
-          'View your mood data through customizable charts and graphs powered by Recharts, helping you analyze your emotional trends.',
+          'Mark books as reading, read or didn’t finish in a tap, track pages or percent, rate and review, keep every reread with its own dates, and note books lent to friends with a reminder when they’re due back.',
       },
       {
-        title: 'Custom Calendar',
+        title: 'Places',
         description:
-          'Track moods directly on a custom, interactive calendar built with React DayPicker for a clear visual timeline.',
+          'Homes, rooms, bookcases and shelves drawn as an architectural section, so you always know where a book actually lives.',
       },
       {
-        title: 'Responsive Design',
+        title: 'Extended Stats',
         description:
-          'Optimized for mobile, tablet, and desktop views to ensure a seamless experience across all devices.',
+          'An almanac of your reading: books per month and year, a yearly goal, favourite writers, languages, decades, lengths, how books arrived.',
       },
       {
-        title: 'User Data Table',
+        title: 'Social',
         description:
-          'Access a complete view of your mood data in an interactive and customizable table using TanStack Table.',
+          'Follow readers and see what they read in a feed, heart reviews, keep your own lists and save others’, share books, writers and lists by link, and choose who sees each part of your profile.',
       },
       {
-        title: 'Account Management',
+        title: 'Book + Author Pages',
         description:
-          'Update your profile details, including name, email, username, and password. Easily delete your account or clear all mood data directly from the app.',
+          'Data from Open Library, Wikidata and Wikipedia: editions, series, ratings blended with alcove’s own, a writer’s life and works on a timeline, quotes. Books readers add that Open Library lacks become alcove’s own catalogue for everyone.',
       },
       {
-        title: 'Articles + Resources',
+        title: 'Search, Import + Scanner',
         description:
-          'Read mood-related articles and resources to learn more about emotional well-being and mental health management.',
+          'One search for your shelves, readers, writers and the catalogue. Bring a library over from Goodreads or StoryGraph, export it as CSV, or add a book by scanning its barcode.',
       },
       {
-        title: 'Dark and Light Themes',
+        title: 'Installable App',
         description:
-          'Switch between dark and light themes with ease, using TailwindCSS for a personalized experience.',
+          'Works as a PWA with push notifications and an offline copy of your library. Open to guests, with link previews for every public page.',
       },
       {
-        title: 'PDF Export',
+        title: 'Themes + Accessibility',
         description:
-          'Export your mood data and history as a PDF using jsPDF, making it easy to share or archive your progress.',
-      },
-      {
-        title: 'Authentication',
-        description:
-          'Secure user login and data storage through Firebase, ensuring your mood data is private and protected.',
+          'Light and dark themes with a circular reveal, WCAG AA contrast in both, a 12px type floor, and every animation calmed down for prefers-reduced-motion.',
       },
     ],
     technologies: [
       {
-        title: 'React (Next.js)',
+        title: 'React 19',
         description:
-          'The main framework used to build the app interface, supporting server-side rendering and optimized performance.',
+          'The whole client, organised with Feature-Sliced Design layers so every page is built from shared, reusable pieces.',
       },
       {
         title: 'TypeScript',
         description:
-          'Adds static typing and improves code reliability, helping maintain a scalable and maintainable codebase.',
+          'Strict types across the client, the server and the tests.',
+      },
+      {
+        title: 'Vite',
+        description:
+          'Fast builds and dev server for the single-page app, deployed as a static site on Vercel.',
       },
       {
         title: 'Tailwind CSS',
         description:
-          'Utility-first CSS framework used for responsive layouts and custom themes, ensuring design consistency.',
+          'Design tokens for both themes and utility styling throughout, with contrast and type-size checks in the test suite.',
       },
       {
-        title: 'shadcn/ui',
+        title: 'TanStack Query',
         description:
-          'Accessible and customizable React component library, used to build polished, cohesive UI elements.',
+          'Caching, optimistic updates and paging for every request, so the library feels instant.',
       },
       {
-        title: 'Aceternity UI',
+        title: 'React Router',
         description:
-          'Provides prebuilt UI components for visually rich sections such as the hero area, speeding up design implementation.',
+          'Data routing with page-by-page scroll memory and transitions between pages.',
       },
       {
-        title: 'Recharts',
+        title: 'Express & MongoDB',
         description:
-          'Used to visualize mood data through interactive and dynamic charts.',
+          'A REST API running as one Vercel serverless function, with sessions, privacy rules and a cache for outside data.',
       },
       {
-        title: 'Firebase',
+        title: 'Helmet & express-rate-limit',
         description:
-          'Handles user authentication and stores user data securely, enabling persistent mood tracking across sessions.',
+          'Security headers on every response and paced requests, so sign-ins and lookups can’t be hammered.',
       },
       {
-        title: 'Framer Motion',
+        title: 'Vercel',
         description:
-          'Animation library used to create smooth transitions and lively micro-interactions throughout the app.',
-      },
-      {
-        title: 'React DayPicker',
-        description:
-          'Provides a customizable calendar component for selecting dates when tracking moods.',
-      },
-      {
-        title: 'React Hook Form',
-        description:
-          'Simplifies form state management and validation with minimal re-renders and clean API.',
-      },
-      {
-        title: 'TanStack Table',
-        description:
-          'Used to render detailed mood logs in a flexible, sortable, and interactive table view.',
+          'Hosting for the static site and the API function, Vercel Blob for photos and covers, and Web Analytics.',
       },
       {
         title: 'Zod',
         description:
-          'Schema validation library integrated with React Hook Form to ensure data integrity and clear error handling.',
+          'Validates every request on the server and mirrors the same rules in the forms.',
       },
       {
-        title: 'Simplex Noise',
+        title: 'GSAP',
         description:
-          'Generates organic animated wave backgrounds, adding a soothing and dynamic visual element.',
+          'The preloader with covers filling the letters of the name, the landing entrance, modals, and books gliding between shelves.',
       },
       {
-        title: 'jsPDF',
+        title: 'Three.js, React Three Fiber & drei',
         description:
-          'Enables users to export and download their mood data as a PDF file for sharing or record keeping.',
+          'The 3D books floating on the landing page, with covers, grain and wear drawn on canvas.',
+      },
+      {
+        title: 'View Transitions API',
+        description:
+          'Page turns, covers flying between shelf and page, and the circular theme reveal.',
+      },
+      {
+        title: 'Open Library, Wikidata & Wikipedia',
+        description:
+          'Book, edition and author data, paced and cached so the outside services are never flooded.',
+      },
+      {
+        title: 'Web Push & Nodemailer',
+        description:
+          'Notifications for likes and follows, and password reset by email.',
+      },
+      {
+        title: 'BarcodeDetector',
+        description:
+          'Reads a book’s ISBN barcode straight from the phone camera, with a polyfill where the browser lacks it.',
+      },
+      {
+        title: 'Lucide',
+        description:
+          'A consistent set of line icons across the whole interface.',
+      },
+      {
+        title: 'Vitest',
+        description:
+          'API tests against an in-memory MongoDB, plus the client’s logic and accessibility checks.',
+      },
+      {
+        title: 'ESLint & Prettier',
+        description:
+          'Keep the code consistent and catch mistakes before they ship.',
       },
     ],
   },
@@ -392,8 +412,8 @@ export const portfolioItems = [
     text: 'Crumb Bakery',
     image: '/crumb.png',
     aboutPics: ['/crumbabout1.png', '/crumbabout2.png', '/crumbabout3.png'],
-    more: ['/portfolio/lunera', '/portfolio/blobui'],
-    moreImgs: ['/luneramain2.png', '/blobMain.png'],
+    more: ['/portfolio/alcove', '/portfolio/blobui'],
+    moreImgs: ['/alcovemain.png', '/blobMain.png'],
 
     description:
       'Crumb Bakery is a warm and inviting website for a local artisan bakery. It highlights handcrafted bread through soft textures, cozy tones, and playful animations, blending modern web aesthetics with a sense of homemade comfort.',
@@ -491,8 +511,8 @@ export const portfolioItems = [
     description:
       'FE Interview Hub is a resource platform for frontend developers preparing for interviews. It contains a curated collection of questions and answers, organized by topics, to help developers get ready for technical interviews.',
     link: 'https://fe-interview-hub.vercel.app/',
-    more: ['/portfolio/lunera', '/portfolio/blobui'],
-    moreImgs: ['/luneramain2.png', '/blobMain.png'],
+    more: ['/portfolio/alcove', '/portfolio/blobui'],
+    moreImgs: ['/alcovemain.png', '/blobMain.png'],
 
     features: [
       {
@@ -622,8 +642,8 @@ export const portfolioItems = [
     description:
       'BlobUI is a modern and visually engaging component library designed for developers seeking a unique and playful UI experience. It features a collection of reusable components with smooth animations and customizable styles.',
     link: 'https://blobui-eta.vercel.app',
-    more: ['/portfolio/lunera', '/portfolio/film-club'],
-    moreImgs: ['/luneramain2.png', '/filmabout2.png'],
+    more: ['/portfolio/alcove', '/portfolio/film-club'],
+    moreImgs: ['/alcovemain.png', '/filmabout2.png'],
 
     features: [
       {
