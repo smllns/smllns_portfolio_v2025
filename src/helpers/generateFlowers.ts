@@ -2,7 +2,7 @@ import { pushAwayFromCenter } from './pushAwayFromCenter';
 import { getRandomSize } from './getRandomSize';
 import { getEdgePosition } from './getEdgePosition';
 import { FlowerConfig, Variant } from '@/components/sections/HeroSection';
-const VARIANTS: Variant[] = ['one', 'two', 'three', 'four', 'five'];
+export const VARIANTS: Variant[] = ['one', 'two', 'three', 'four', 'five'];
 
 export function generateFlowers(): FlowerConfig[] {
   const vw = window.innerWidth;

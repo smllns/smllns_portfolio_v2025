@@ -255,7 +255,7 @@ export const portfolioItems = [
     slug: 'alcove',
     text: 'alcove',
     image: '/alcovemain.png',
-    aboutPics: ['/alcoveabout1.jpg', '/alcoveabout2.jpg', '/alcoveabout3.jpg'],
+    aboutPics: ['/alcoveabout2.jpg', '/alcoveabout1.jpg', '/alcoveabout3.jpg'],
     more: ['/portfolio/blobui', '/portfolio/lunera'],
     moreImgs: ['/blobMain.png', '/luneramain2.png'],
 

@@ -129,7 +129,7 @@ const ProjectFeatures = ({ text, features }: ProjectFeaturesProps) => {
                     <div className='mb-4 overflow-hidden'>
                       <h3
                         data-feature-title
-                        className='font-holtwood text-2xl uppercase leading-tight sm:text-3xl'
+                        className='font-holtwood text-xl uppercase leading-tight wrap-break-word hyphens-auto sm:text-3xl'
                       >
                         {feature.title}
                       </h3>

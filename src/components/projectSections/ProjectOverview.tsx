@@ -1,11 +1,12 @@
 'use client';
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import {
   handleLeave,
   handleMove,
   useProjectOverviewAnimations,
 } from '@/hooks/useProjectOverviewAnimation';
+import ImageLightbox from '../ImageLightbox';
 
 const ProjectOverview = ({
   description,
@@ -18,6 +19,8 @@ const ProjectOverview = ({
   const textRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const innerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  // which picture is open large, if any
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   useProjectOverviewAnimations({ containerRef, textRef, imageRefs });
 
@@ -42,8 +45,13 @@ const ProjectOverview = ({
                 ref={(el) => {
                   imageRefs.current[i] = el;
                 }}
-                className='mx-auto min-[320px]:w-[90vw] sm:w-[80vw] md:w-[45vw] aspect-16/10 rounded-2xl shadow-2xl overflow-hidden'
+                className='mx-auto min-[320px]:w-[90vw] sm:w-[80vw] md:w-[45vw] aspect-16/10 rounded-2xl shadow-2xl overflow-hidden cursor-pointer'
                 style={{ transform: 'translateX(-150vw)' }}
+                role='button'
+                tabIndex={0}
+                aria-label={`Open project image ${i + 1}`}
+                onClick={() => setOpenIndex(i)}
+                onKeyDown={(e) => e.key === 'Enter' && setOpenIndex(i)}
                 onMouseMove={(e) => handleMove(e, i, imageRefs, innerRefs)}
                 onMouseLeave={() => handleLeave(i, innerRefs)}
               >
@@ -77,6 +85,12 @@ const ProjectOverview = ({
           {description}
         </p>
       </div>
+
+      <ImageLightbox
+        pics={pics}
+        openIndex={openIndex}
+        onClose={() => setOpenIndex(null)}
+      />
     </div>
   );
 };

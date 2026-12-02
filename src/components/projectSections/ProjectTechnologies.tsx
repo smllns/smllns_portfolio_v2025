@@ -34,7 +34,7 @@ const ProjectTechnologies = ({
     overlayRef,
     h1Ref,
     pRef,
-    techRefs
+    techRefs,
   );
   useTechCardAnimation(cardRef, sectionRef, activeIndex);
 
@@ -48,7 +48,7 @@ const ProjectTechnologies = ({
       if (window.innerWidth < 640) {
         setIsDrawerOpen(true);
       }
-    }
+    },
   );
 
   // Handle click with drawer control
@@ -62,7 +62,7 @@ const ProjectTechnologies = ({
   return (
     <div
       ref={sectionRef}
-      className='relative h-dvh bg-neutral-100 overflow-hidden flex items-center justify-center px-8'
+      className='relative min-h-dvh sm:h-dvh bg-neutral-100 overflow-hidden flex items-center justify-center px-8 py-[15vh] sm:py-0'
     >
       {/* Background overlay */}
       <div
