@@ -8,6 +8,12 @@ import PageWithLoader from '@/components/PageWithLoader';
 import ProjectHero from '@/components/projectSections/ProjectHero';
 import ProjectTechnologies from '@/components/projectSections/ProjectTechnologies';
 import ProjectMore from '@/components/projectSections/ProjectMore';
+import ProjectFacts from '@/components/projectSections/ProjectFacts';
+import ProjectShowreel from '@/components/projectSections/ProjectShowreel';
+import ProjectBehind from '@/components/projectSections/ProjectBehind';
+import { routeColors } from '@/lib/routeColors';
+import { otherProjects } from '@/lib/otherProjects';
+import ScrollTopButton from '@/components/ScrollTopButton';
 
 export default async function ProjectPage({
   params,
@@ -17,6 +23,7 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = portfolioItems.find((item) => item.slug === slug);
   if (!project) return notFound();
+  const color = routeColors[`/portfolio/${slug}`];
 
   return (
     <LenisWrapper>
@@ -27,17 +34,44 @@ export default async function ProjectPage({
             link={project.link}
             image={project.image}
           />
+          <ProjectFacts
+            color={color}
+            name={project.text}
+            tagline={project.tagline}
+            year={project.year}
+            type={project.type}
+            platform={project.platform}
+            link={project.link}
+            code={project.code}
+          />
           <ProjectOverview
             description={project.description}
             pics={project.aboutPics}
           />
-          <ProjectFeatures text={project.text} features={project.features} />
-          <ProjectTechnologies technologies={project.technologies} />
-          <ProjectMore more={project.more} images={project.moreImgs} />
+          <ProjectShowreel
+            video={project.video}
+            mobileVideo={project.mobileVideo}
+            note={project.videoNote}
+          />
+          <ProjectFeatures
+            text={project.text}
+            features={project.features}
+            color={project.notesColor ?? color}
+          />
+          <ProjectBehind stories={project.behind} color={color} />
+          <ProjectTechnologies
+            technologies={project.technologies}
+            serverTitle={project.serverTitle}
+            serverWire={project.serverWire}
+            color={color}
+            brightColor={project.brightColor}
+          />
+          <ProjectMore projects={otherProjects(slug)} />
           <div className='block sm:hidden h-[20vh] bg-neutral-100'>
             <Footer />
           </div>
         </PageWithLoader>
+        <ScrollTopButton color={color} />
       </main>
     </LenisWrapper>
   );

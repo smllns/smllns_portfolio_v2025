@@ -81,7 +81,10 @@ const ProjectOverview = ({
         className='min-[320px]:w-full md:w-1/2 text-neutral-100 tracking-tight text-right flex flex-col items-end justify-end h-full min-[320px]:pb-10 md:pb-15'
       >
         <p className='text-neutral-100/40 pb-2'>Project overview</p>
-        <p className='max-w-md min-[320px]:text-md sm:text-lg md:text-base lg:text-lg leading-relaxed'>
+        <p
+          data-overview-words
+          className='max-w-md min-[320px]:text-md sm:text-lg md:text-base lg:text-lg leading-relaxed'
+        >
           {description}
         </p>
       </div>

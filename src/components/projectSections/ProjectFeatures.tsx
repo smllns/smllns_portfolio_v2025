@@ -9,6 +9,8 @@ import {
   paperStyles,
 } from '@/lib/featuresElements';
 import React, { useRef } from 'react';
+import { noteShades } from '@/helpers/noteShades';
+import SectionHeader from './SectionHeader';
 
 type ProjectFeature = {
   title: string;
@@ -18,46 +20,28 @@ type ProjectFeature = {
 type ProjectFeaturesProps = {
   text: string;
   features: ProjectFeature[];
+  color: string;
 };
 
-const ProjectFeatures = ({ text, features }: ProjectFeaturesProps) => {
+const ProjectFeatures = ({ text, features, color }: ProjectFeaturesProps) => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const shades = noteShades(color);
   useProjectFeaturesScrollAnimations({ sectionRef });
   return (
     <section
       ref={sectionRef}
       className='relative overflow-hidden px-5 py-24 text-neutral-800 sm:px-8 sm:py-32 lg:min-h-dvh lg:px-16 bg-neutral-900 transition-colors duration-200'
     >
-      {/* Section heading */}
-      <header data-features-header className='mx-auto mb-16 max-w-7xl sm:mb-24'>
-        <p
-          data-features-heading
-          className='mb-4 text-xs uppercase tracking-[0.25em] text-neutral-400'
-        >
-          A closer look
-        </p>
-
-        <div className='flex flex-col gap-5 md:flex-row md:items-end md:justify-between'>
-          <h2
-            data-features-title
-            className='font-holtwood text-4xl uppercase leading-tight sm:text-6xl lg:text-7xl'
-          >
-            {text}
-            <span className='block text-neutral-600'>Features</span>
-          </h2>
-
-          <p
-            data-features-description
-            className='max-w-xs text-sm leading-relaxed text-neutral-500'
-          >
-            A few things that make this project special. Little details,
-            thoughtful decisions, and everything that brings it together.
-          </p>
-        </div>
-      </header>
+      <SectionHeader
+        eyebrow={`A closer look at ${text}`}
+        title='Features'
+        note='A few things that make this project special. Little details, thoughtful decisions, and everything that brings it together.'
+        tone='light'
+        className='mx-auto mb-16 max-w-7xl sm:mb-24'
+      />
 
       {/* Paper notes */}
-      <div className='mx-auto grid max-w-7xl grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-16'>
+      <div className='mx-auto grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12 xl:grid-cols-4'>
         {features.map((feature, i) => {
           const style = paperStyles[i % paperStyles.length];
           const doodleStyle = doodleStyles[i % doodleStyles.length];
@@ -74,7 +58,6 @@ const ProjectFeatures = ({ text, features }: ProjectFeaturesProps) => {
                   'transition-transform duration-300 ease-out',
                   'hover:z-10 hover:rotate-0 hover:scale-[1.03]',
                   'sm:max-w-none',
-                  'lg:will-change-transform',
                   style.rotation,
                   style.offset,
                 ].join(' ')}
@@ -88,13 +71,16 @@ const ProjectFeatures = ({ text, features }: ProjectFeaturesProps) => {
                 {/* Paper */}
                 <div
                   className={[
-                    'relative flex min-h-64 flex-col',
-                    'border border-black/5 px-6 pb-7 pt-9 sm:px-7 sm:pb-8',
+                    'relative flex min-h-56 flex-col',
+                    'border border-black/5 px-6 pb-5 pt-8',
                     'shadow-[2px_8px_16px_rgba(0,0,0,0.18)]',
                     'transition-shadow duration-300',
                     'group-hover:shadow-[4px_16px_30px_rgba(0,0,0,0.28)]',
                     style.paper,
                   ].join(' ')}
+                  style={{
+                    backgroundColor: shades[i % shades.length],
+                  }}
                 >
                   {/* Subtle paper grain */}
                   <div
@@ -107,7 +93,7 @@ const ProjectFeatures = ({ text, features }: ProjectFeaturesProps) => {
                   />
 
                   <div className='relative flex flex-1 flex-col'>
-                    <div className='mb-7 flex items-center justify-between'>
+                    <div className='mb-5 flex items-center justify-between'>
                       <span className='font-holtwood text-sm'>
                         {String(i + 1).padStart(2, '0')}.
                       </span>
@@ -126,10 +112,10 @@ const ProjectFeatures = ({ text, features }: ProjectFeaturesProps) => {
                       </span>
                     </div>
 
-                    <div className='mb-4 overflow-hidden'>
+                    <div className='mb-3 overflow-hidden'>
                       <h3
                         data-feature-title
-                        className='font-holtwood text-xl uppercase leading-tight wrap-break-word hyphens-auto sm:text-3xl'
+                        className='font-holtwood min-[0px]:text-mdи md:text-xl uppercase leading-tight wrap-break-word hyphens-auto lg:text-2xl'
                       >
                         {feature.title}
                       </h3>
@@ -139,18 +125,18 @@ const ProjectFeatures = ({ text, features }: ProjectFeaturesProps) => {
                       {feature.description && (
                         <p
                           data-feature-description
-                          className='max-w-sm text-sm leading-relaxed opacity-80 sm:text-base'
+                          className='max-w-sm text-sm leading-relaxed opacity-80 sm:text-[15px]'
                         >
                           {feature.description}
                         </p>
                       )}
                     </div>
 
-                    <div className='mt-8 flex justify-end'>
+                    <div className='mt-auto flex justify-end pt-3'>
                       <span
                         aria-hidden='true'
                         className={[
-                          'flex h-12 w-14 items-center justify-center',
+                          'flex h-10 w-12 items-center justify-center',
                           'origin-center transition-transform duration-300',
                           'group-hover:scale-110',
                           doodleStyle.rotation,

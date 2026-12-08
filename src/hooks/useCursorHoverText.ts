@@ -9,6 +9,7 @@ const HOVER_TEXT: HoverMap = {
   '.watch': 'visit my letterboxd',
   '.avatar': 'spin me',
   '.livevers': 'see it in action',
+  '.codelink': 'check out the code',
   '.learn': 'click to learn more',
 };
 
@@ -31,6 +32,7 @@ export const useCursorHoverText = (
         '.watch',
         '.avatar',
         '.livevers',
+        '.codelink',
         '.learn',
       ].includes(selector);
       gsap.set(labelRef.current, {
@@ -51,6 +53,9 @@ export const useCursorHoverText = (
       const el = e.target as HTMLElement;
       const selector = Object.keys(HOVER_TEXT).find((s) => el.closest(s));
       if (!selector) return;
+      // moving onto something inside the same element isn't leaving it
+      const to = e.relatedTarget as HTMLElement | null;
+      if (to?.closest(selector) === el.closest(selector)) return;
 
       gsap.to(labelRef.current, {
         opacity: 0,

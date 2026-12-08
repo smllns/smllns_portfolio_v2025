@@ -1,77 +1,80 @@
 'use client';
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
+import Image from 'next/image';
 import Footer from '../Footer';
 import { useRouter } from 'next/navigation';
 import { useProjectMoreAnimation } from '@/hooks/useProjectMoreAnimation';
+import type { OtherProject } from '@/lib/otherProjects';
+import SectionHeader from './SectionHeader';
+import MoreRow from './MoreRow';
+import { navigateTo } from '@/helpers/navigateTo';
 
-const ProjectMore = ({
-  more,
-  images,
-}: {
-  more: string[];
-  images: string[];
-}) => {
+const ProjectMore = ({ projects }: { projects: OtherProject[] }) => {
   const router = useRouter();
   const sectionRef = useRef<HTMLDivElement>(null);
-  const h1Ref = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
+  const peekRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState<number | null>(null);
 
-  // Handle navigation with optional page transition
-  const handleClick = (link: string) => {
-    const animate = window.pageTransition;
-    if (animate) animate(link);
-    else router.push(link);
+  const peek = useProjectMoreAnimation(sectionRef, listRef, peekRef);
+
+  const open = (e: React.MouseEvent, link: string) => {
+    e.preventDefault();
+    navigateTo(link, router);
   };
-
-  useProjectMoreAnimation(sectionRef, h1Ref, cardsRef);
 
   return (
     <div
       ref={sectionRef}
-      className='h-dvh bg-neutral-100 flex flex-col justify-around p-2 sm:p-8'
+      className='relative flex min-h-dvh flex-col gap-8 overflow-hidden bg-neutral-100 px-[clamp(16px,6.5vw,96px)] pt-[10vh] pb-16 text-neutral-900 sm:pb-[calc(20vh+16px)]'
     >
-      {/* Title */}
+      <SectionHeader
+        eyebrow='Keep exploring'
+        title='Other projects'
+        note='Everything else I have built. Pick one to read its story.'
+        tone='light'
+      />
+
       <div
-        ref={h1Ref}
-        className='text-neutral-900 text-3xl md:text-4xl lg:text-5xl font-holtwood uppercase text-center'
+        ref={listRef}
+        className='invisible relative -mx-[clamp(16px,6.5vw,96px)]'
+        onPointerMove={peek.follow}
+        onPointerLeave={() => {
+          setHovered(null);
+          peek.hide();
+        }}
       >
-        Explore other projects
-      </div>
+        <span
+          data-more-line
+          className='absolute inset-x-0 top-0 h-px bg-neutral-300'
+        />
+        {projects.map((project, i) => (
+          <MoreRow
+            key={project.link}
+            project={project}
+            on={hovered === i}
+            onEnter={() => setHovered(i)}
+            onOpen={(e) => open(e, project.link)}
+          />
+        ))}
 
-      {/* Project Cards */}
-      <div className='flex flex-col sm:flex-row items-center justify-center gap-8 -mt-10'>
-        {more.map((link, i) => {
-          const title =
-            link.split('/').filter(Boolean).pop()?.replace(/-/g, ' ') ??
-            'Project';
-
-          return (
-            <div
-              key={i}
-              ref={(el) => {
-                if (el) cardsRef.current[i] = el;
-              }}
-              onClick={() => handleClick(link)}
-              style={{
-                backgroundImage: `url(${images[i]})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
-              className='cursor-pointer group relative h-55 sm:h-80 aspect-16/10 text-neutral-100 rounded-3xl flex items-center justify-center transition-transform duration-500 hover:scale-105 hover:shadow-2xl overflow-hidden'
-            >
-              {/* Dark overlay */}
-              <div className='absolute inset-0 bg-black/60 group-hover:bg-black/20 transition-colors duration-500' />
-
-              {/* Title */}
-              <span className='relative z-10 bg-black/60 rounded-2xl p-2 text-2xl sm:text-3xl font-holtwood uppercase tracking-wider transition-colors duration-300'>
-                {title}
-              </span>
-
-              {/* Subtle light gradient on hover */}
-              <div className='absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-30 bg-linear-to-br from-white/30 to-transparent transition-opacity duration-500 pointer-events-none' />
-            </div>
-          );
-        })}
+        {/* The hovered project's picture, next to the pointer */}
+        <div
+          ref={peekRef}
+          aria-hidden
+          className='pointer-events-none invisible absolute left-0 top-0 hidden aspect-16/10 w-[clamp(200px,20vw,300px)] overflow-hidden rounded-2xl shadow-[0_24px_50px_rgba(0,0,0,0.25)] md:block'
+        >
+          {projects.map((project, i) => (
+            <Image
+              key={project.link}
+              src={project.image}
+              alt=''
+              fill
+              sizes='300px'
+              className={`object-cover transition-opacity duration-300 ${hovered === i ? 'opacity-100' : 'opacity-0'}`}
+            />
+          ))}
+        </div>
       </div>
 
       {/* Desktop Footer */}

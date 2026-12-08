@@ -19,9 +19,9 @@ export function useProjectFeaturesScrollAnimations({
     const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
-      const heading = section.querySelector('[data-features-heading]');
-      const title = section.querySelector('[data-features-title]');
-      const description = section.querySelector('[data-features-description]');
+      const heading = section.querySelector('[data-heading-eyebrow]');
+      const title = section.querySelector('[data-heading-title]');
+      const description = section.querySelector('[data-heading-note]');
       const footer = section.querySelector('[data-features-footer]');
 
       const cards = gsap.utils.toArray<HTMLElement>(
@@ -117,90 +117,82 @@ export function useProjectFeaturesScrollAnimations({
               return `top ${visiblePosition}px`;
             };
 
-            // Card entrance animation.
-            const rowTimeline = gsap.timeline({
-              paused: true,
-            });
+            // The notes rise into place with a slight tilt that settles. Once
+            // the row has scrolled off the top they're quietly put away, so on
+            // the way back up they come down into place from above; scrolled
+            // back above the section, they sink away below.
+            const tilt = (i: number) => (i % 2 ? 3 : -3);
+            gsap.set(row, { y: 60, opacity: 0, rotation: tilt });
 
-            rowTimeline.fromTo(
-              row,
-              {
-                scale: 0.15,
-                transformOrigin: '50% 80%',
-              },
-              {
-                scale: 1,
-                duration: 1.5,
-                stagger: 0.15,
-                ease: 'elastic.out(1, 0.6)',
-              },
-            );
-
-            rowTimeline.fromTo(
-              row,
-              {
-                y: 40,
-                opacity: 0,
-              },
-              {
+            const show = (fromY: number) => {
+              row.forEach((card, i) => {
+                if (gsap.getProperty(card, 'opacity') === 0) {
+                  gsap.set(card, { y: fromY, rotation: tilt(i) });
+                }
+              });
+              gsap.to(row, {
                 y: 0,
                 opacity: 1,
-                duration: 0.7,
-                stagger: 0.15,
-                ease: 'power2.out',
-              },
-              0,
-            );
-
-            // Normal entrance and reverse when scrolling back down the page.
-            ScrollTrigger.create({
-              trigger: row[0],
-              start: getStartPosition,
-
-              onEnter: () => {
-                rowTimeline.timeScale(1).play();
-              },
-
-              onLeaveBack: () => {
-                rowTimeline.timeScale(1.6).reverse();
-              },
-            });
-
-            // Only the last row disappears when its top reaches 30%.
-            if (rowIndex === rows.length - 1) {
-              ScrollTrigger.create({
-                trigger: row[0],
-                start: 'top 30%',
-
-                onEnter: () => {
-                  rowTimeline.timeScale(1.6).reverse();
-                },
-
-                onLeaveBack: () => {
-                  rowTimeline.timeScale(1).play();
-                },
+                rotation: 0,
+                duration: 1,
+                stagger: 0.12,
+                ease: 'power3.out',
+                overwrite: true,
+              });
+            };
+            const hide = (toY: number, duration = 0.6) =>
+              gsap.to(row, {
+                y: toY,
+                opacity: 0,
+                duration,
+                stagger: duration && 0.08,
+                ease: 'power2.in',
+                overwrite: true,
               });
 
-              // Footer starts moving only when the last row reaches 30%.
-              if (footer) {
-                gsap.fromTo(
-                  footer,
-                  {
-                    y: 0,
+            ScrollTrigger.create({
+              ...(rowIndex === 0
+                ? { trigger: section, start: 'top 15%', endTrigger: row[0] }
+                : { trigger: row[0], start: getStartPosition }),
+              end: 'bottom top',
+              onEnter: () => show(60),
+              onLeave: () => hide(-60, 0),
+              onEnterBack: () => show(-60),
+              onLeaveBack: () => hide(60),
+            });
+
+            // Once the last row reaches 30% the notes still on screen hurry up
+            // and away, faster than the page, and the footer slides off to the side
+            if (rowIndex !== rows.length - 1) return;
+            gsap.to(cards[0].parentElement, {
+              y: () => -window.innerHeight * 0.8,
+              ease: 'power1.in',
+              scrollTrigger: {
+                trigger: row[0],
+                start: 'top 30%',
+                end: 'top -10%',
+                scrub: 1,
+                invalidateOnRefresh: true,
+              },
+            });
+            if (footer) {
+              gsap.fromTo(
+                footer,
+                {
+                  x: 0,
+                },
+                {
+                  x: () => window.innerWidth,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: row[0],
+                    start: 'top 30%',
+                    end: 'top top',
+                    scrub: 1,
+                    invalidateOnRefresh: true,
                   },
-                  {
-                    y: () => window.innerHeight * 0.45,
-                    ease: 'none',
-                    scrollTrigger: {
-                      trigger: row[0],
-                      start: 'top 30%',
-                      end: 'top top',
-                      scrub: 1,
-                      invalidateOnRefresh: true,
-                    },
-                  },
-                );
-              }
+                },
+              );
             }
           });
         },

@@ -19,6 +19,8 @@ export default function LenisWrapper({
     });
 
     lenisRef.current = lenis;
+    // so the back to top button can scroll smoothly too
+    window.lenis = lenis;
 
     // Connecting Lenis to ScrollTrigger with scrollerProxy
     ScrollTrigger.scrollerProxy(document.body, {
@@ -54,6 +56,7 @@ export default function LenisWrapper({
 
     return () => {
       lenis.destroy();
+      delete window.lenis;
       ScrollTrigger.getAll().forEach((st) => st.kill());
       window.removeEventListener('resize', onResize);
     };

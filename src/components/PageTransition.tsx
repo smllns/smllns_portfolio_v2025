@@ -4,17 +4,7 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-
-// 🎨 color map for routes
-const routeColors: Record<string, string> = {
-  '/portfolio/lunera': '#1a00c6',
-  '/portfolio/blobui': '#8cd573',
-  '/portfolio/film-club': '#8B5CF6',
-  '/portfolio/alcove': '#e3ac3c',
-  '/portfolio/crumb-bakery': '#016630',
-  '/portfolio/fe-interview-hub': '#FF6FB5',
-  '/': '#171717',
-};
+import { routeColors } from '@/lib/routeColors';
 
 export default function PageTransition() {
   const router = useRouter();

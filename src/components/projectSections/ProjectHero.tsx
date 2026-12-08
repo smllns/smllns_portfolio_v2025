@@ -1,9 +1,9 @@
 'use client';
-import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import React, { useRef } from 'react';
 import { useProjectHeroAnimation } from '@/hooks/useProjectHeroAnimation';
 import AnimatedButton from '../AnimatedButton';
+import LiveLink from '../LiveLink';
 
 interface ProjectHeroProps {
   text: string;
@@ -35,21 +35,11 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({ text, link, image }) => {
         </h1>
 
         {/* Live Version Link */}
-        <a
+        <LiveLink
           href={link}
-          target='_blank'
-          rel='noopener noreferrer'
-          className='split-title flex flex-col items-start justify-start z-20 text-neutral-900 cursor-pointer group livevers'
-        >
-          <p className='text-neutral-900/40'>Live Version</p>
-          <div className='flex flex-row gap-2 items-center relative'>
-            <p className='text-lg group-hover:text-xl group-hover:font-bold transition-all font-normal duration-200'>
-              {text}
-            </p>
-            <ArrowUpRight className='transition-all duration-200 group-hover:text-pink-300' />
-            <div className='absolute bottom-0 left-0 w-full h-px bg-neutral-900/40 group-hover:bg-pink-300 transition-colors duration-200' />
-          </div>
-        </a>
+          text={text}
+          className='split-title z-20 text-neutral-900'
+        />
       </div>
 
       {/* Background Image */}

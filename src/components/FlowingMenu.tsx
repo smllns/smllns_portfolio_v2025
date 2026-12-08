@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { portfolioItems } from '@/lib/portfolioItems';
 import { useMenuItemHover } from '@/hooks/useMenuItemHover';
+import { navigateTo } from '@/helpers/navigateTo';
 
 interface MenuItemProps {
   link: string;
@@ -28,11 +29,7 @@ const MenuItem: React.FC<MenuItemProps> = ({
 
   const router = useRouter();
 
-  const handleClick = () => {
-    const animate = window.pageTransition;
-    if (animate) animate(link);
-    else router.push(link);
-  };
+  const handleClick = () => navigateTo(link, router);
 
   const { handleMouseEnter, handleMouseLeave, handleMouseMove, onClick } =
     useMenuItemHover({

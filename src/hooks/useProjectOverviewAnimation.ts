@@ -1,12 +1,15 @@
 'use client';
 import React, { useEffect } from 'react';
 import { gsap } from 'gsap';
+import { SplitText } from 'gsap/SplitText';
+
+gsap.registerPlugin(SplitText);
 
 export const handleMove = (
   e: React.MouseEvent,
   i: number,
   imageRefs: React.RefObject<(HTMLDivElement | null)[]>,
-  innerRefs: React.RefObject<(HTMLDivElement | null)[]>
+  innerRefs: React.RefObject<(HTMLDivElement | null)[]>,
 ) => {
   if (window.innerWidth < 768) return;
   const wrapper = imageRefs.current[i];
@@ -33,7 +36,7 @@ export const handleMove = (
 
 export const handleLeave = (
   i: number,
-  innerRefs: React.RefObject<(HTMLDivElement | null)[]>
+  innerRefs: React.RefObject<(HTMLDivElement | null)[]>,
 ) => {
   if (window.innerWidth < 768) return;
   const inner = innerRefs.current[i];
@@ -65,42 +68,75 @@ export function useProjectOverviewAnimations({
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      const textInTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          start: 'top 30%',
-          end: 'top 5%',
-          scrub: 1,
-        },
+      // desktop: the description lights up word by word, all lit once the section is fully in view, then leaves upwards, faster than the page
+      mm.add('(min-width: 768px)', () => {
+        const description = text.querySelector('[data-overview-words]');
+        if (description) {
+          const { words } = new SplitText(description, { type: 'words' });
+          gsap.fromTo(
+            words,
+            { opacity: 0.15 },
+            {
+              opacity: 1,
+              stagger: 0.1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: description,
+                start: 'top bottom',
+                endTrigger: container,
+                end: 'bottom bottom',
+                scrub: true,
+              },
+            },
+          );
+        }
+
+        gsap.to(text, {
+          y: '-50vh',
+          ease: 'power1.in',
+          scrollTrigger: {
+            trigger: container,
+            start: 'bottom 80%',
+            end: 'bottom 50%',
+            scrub: 1,
+          },
+        });
       });
 
-      textInTl.fromTo(
-        text,
-        { x: '100vw', opacity: 0 },
-        { x: 0, opacity: 1, ease: 'power2.out' },
-        0
-      );
+      // phones: the text slides in from the side and back out the same way
+      mm.add('(max-width: 767px)', () => {
+        gsap.fromTo(
+          text,
+          { x: '100vw', opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: container,
+              start: 'top 30%',
+              end: 'top 5%',
+              scrub: 1,
+            },
+          },
+        );
 
-      const textOutTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          start: 'bottom 50%',
-          end: 'bottom 30%',
-          scrub: 1,
-        },
-      });
-
-      textOutTl.to(text, { x: '100vw', opacity: 0, ease: 'power2.out' }, 0);
-
-      gsap.to(container, {
-        backgroundColor: '#f5f5f5',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: container,
-          start: 'bottom 35%',
-          end: 'bottom 30%',
-          scrub: 1,
-        },
+        gsap.fromTo(
+          text,
+          { x: 0, opacity: 1 },
+          {
+            x: '100vw',
+            opacity: 0,
+            ease: 'power2.out',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: container,
+              start: 'bottom 70%',
+              end: 'bottom 50%',
+              scrub: 1,
+            },
+          },
+        );
       });
 
       //desktop animations
@@ -128,7 +164,7 @@ export function useProjectOverviewAnimations({
               opacity: 1,
               ease: 'power2.out',
             },
-            0
+            0,
           );
         });
 
@@ -155,7 +191,7 @@ export function useProjectOverviewAnimations({
               opacity: 1,
               ease: 'power2.in',
             },
-            0
+            0,
           );
         });
       });
@@ -185,7 +221,7 @@ export function useProjectOverviewAnimations({
               opacity: 1,
               ease: 'power2.out',
             },
-            0
+            0,
           );
         });
 
@@ -212,7 +248,7 @@ export function useProjectOverviewAnimations({
               opacity: 1,
               ease: 'power2.in',
             },
-            0
+            0,
           );
         });
       });
