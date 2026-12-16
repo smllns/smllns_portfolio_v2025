@@ -1,76 +1,65 @@
-import { useEffect, useRef } from 'react';
+// the cursor: the dot sits on the pointer, the ring and its label glide after it
+import { useEffect } from 'react';
 import { gsap } from 'gsap';
-type Vec2 = { x: number; y: number };
+import { keepIn } from '@/helpers/keepIn';
+
 export const useCursorPhysics = (
-  cursorRef: React.RefObject<HTMLDivElement | null>
+  dotRef: React.RefObject<HTMLDivElement | null>,
+  ringRef: React.RefObject<HTMLDivElement | null>,
+  labelRef: React.RefObject<HTMLDivElement | null>
 ) => {
-  const pos = useRef<Vec2>({ x: 0, y: 0 });
-  const vel = useRef<Vec2>({ x: 0, y: 0 });
-  const target = useRef<Vec2>({ x: 0, y: 0 });
-
   useEffect(() => {
-    if (!cursorRef.current) return;
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    const label = labelRef.current;
+    if (!dot || !ring || !label) return;
 
-    const startX = window.innerWidth / 2;
-    const startY = -100;
-
-    pos.current = { x: startX, y: startY };
-    target.current = { x: startX, y: startY };
-
-    gsap.set(cursorRef.current, {
-      x: startX,
-      y: startY,
-      xPercent: -50,
-      yPercent: -50,
-      force3D: true,
+    const target = { x: window.innerWidth / 2, y: -100 };
+    const pos = { ...target };
+    gsap.set([dot, ring, label], { xPercent: -50, yPercent: -50, x: target.x, y: target.y, force3D: true });
+    const dotX = gsap.quickSetter(dot, 'x', 'px');
+    const dotY = gsap.quickSetter(dot, 'y', 'px');
+    const ringX = gsap.quickSetter(ring, 'x', 'px');
+    const ringY = gsap.quickSetter(ring, 'y', 'px');
+    const labelX = gsap.quickSetter(label, 'x', 'px');
+    const labelY = gsap.quickSetter(label, 'y', 'px');
+    // the tag's offset and size, updated as its words change
+    const tag = label.firstElementChild as HTMLElement | null;
+    const box = { x: 0, y: 0, w: 0, h: 0 };
+    const measure = new ResizeObserver(() => {
+      if (tag) Object.assign(box, { x: tag.offsetLeft, y: tag.offsetTop, w: tag.offsetWidth, h: tag.offsetHeight });
     });
+    if (tag) measure.observe(tag);
 
-    const updateTarget = (e: PointerEvent | TouchEvent) => {
-      const clientX = 'clientX' in e ? e.clientX : e.touches[0].clientX;
-      const clientY = 'clientY' in e ? e.clientY : e.touches[0].clientY;
-      target.current.x = clientX;
-      target.current.y = clientY;
+    // start the ring on the pointer, not off screen
+    let first = true;
+    const move = (e: PointerEvent) => {
+      target.x = e.clientX;
+      target.y = e.clientY;
+      if (first) Object.assign(pos, target);
+      first = false;
+      dotX(target.x);
+      dotY(target.y);
     };
 
-    window.addEventListener('pointermove', updateTarget, { passive: true });
-    window.addEventListener('touchmove', updateTarget, { passive: true });
-
-    const spring = 0.08;
-    const friction = 0.4;
-
-    const ticker = () => {
-      if (!cursorRef.current) return;
-
-      const dx = target.current.x - pos.current.x;
-      const dy = target.current.y - pos.current.y;
-
-      vel.current.x += dx * spring;
-      vel.current.y += dy * spring;
-      vel.current.x *= friction;
-      vel.current.y *= friction;
-
-      pos.current.x += vel.current.x;
-      pos.current.y += vel.current.y;
-
-      const speed = Math.abs(vel.current.x + vel.current.y);
-      const scale = 0.6 + Math.min(speed * 0.08, 0.15);
-
-      gsap.set(cursorRef.current, {
-        x: pos.current.x + 25,
-        y: pos.current.y + 25,
-        xPercent: -50,
-        yPercent: -50,
-        force3D: true,
-        scale,
-      });
+    // the same glide at any frame rate
+    const ticker = (_time: number, deltaMs: number) => {
+      const k = 1 - Math.exp(-deltaMs / 1000 * 11);
+      pos.x += (target.x - pos.x) * k;
+      pos.y += (target.y - pos.y) * k;
+      ringX(pos.x);
+      ringY(pos.y);
+      const { clientWidth, clientHeight } = document.documentElement;
+      labelX(keepIn(pos.x + box.x, box.w, clientWidth) - box.x);
+      labelY(keepIn(pos.y + box.y, box.h, clientHeight) - box.y);
     };
 
+    window.addEventListener('pointermove', move, { passive: true });
     gsap.ticker.add(ticker);
-
     return () => {
       gsap.ticker.remove(ticker);
-      window.removeEventListener('pointermove', updateTarget);
-      window.removeEventListener('touchmove', updateTarget);
+      measure.disconnect();
+      window.removeEventListener('pointermove', move);
     };
-  }, [cursorRef]);
+  }, [dotRef, ringRef, labelRef]);
 };

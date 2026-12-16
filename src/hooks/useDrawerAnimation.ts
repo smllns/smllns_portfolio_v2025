@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { useEffect } from 'react';
 
-// The sheet slides up from below the screen while the page dims behind it, and slides back down to close. With reduced motion it simply appears
+// the drawer slides up while the page dims behind it
 export const useDrawerAnimation = (
   isDrawerOpen: boolean,
   isMounted: boolean,
@@ -17,13 +17,14 @@ export const useDrawerAnimation = (
     const time = (seconds: number) => (calm ? 0 : seconds);
 
     if (isDrawerOpen) {
-      // Ensure visibility before animation
+      // start below the screen, so the sheet never flashes in place
+      gsap.set(drawer, { yPercent: 100 });
       gsap.set([overlay, drawer], {
         visibility: 'visible',
         pointerEvents: 'auto',
       });
 
-      // Double RAF for smooth start after mount
+      // two frames, so the start position is painted first
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           gsap.to(overlay, {
@@ -39,7 +40,6 @@ export const useDrawerAnimation = (
         });
       });
     } else {
-      // Animate out, then hide
       const tl = gsap.timeline({
         onComplete: () => {
           gsap.set([overlay, drawer], {

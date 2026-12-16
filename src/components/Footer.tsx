@@ -1,133 +1,58 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
-import Flower, { FlowerVariant } from './Flower';
-import {
-  circlesDesktop,
-  circlesMobile,
-  flowerConfigs,
-  footerItems,
-} from '@/lib/footerContent';
-import { useFooterAnimation } from '@/hooks/useFooterAnimation';
+import React, { useRef } from 'react';
+import { CONTACTS, CV_FILE } from '@/lib/cvInfo';
+import { scrollToTop } from '@/helpers/scrollPage';
+import ArrowButton from './ArrowButton';
+import JellyLetters from './JellyLetters';
+import { useFooterRise } from '@/hooks/useFooterRise';
 
-export default function Footer({
-  mainColor = '#171717',
-}: {
-  mainColor?: string;
-}) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const flowerRefs = useRef<(HTMLDivElement | null)[]>([null, null, null]);
+const LINKS = [
+  { label: 'Email', href: `mailto:${CONTACTS.email}` },
+  { label: 'GitHub', href: CONTACTS.github },
+  { label: 'LinkedIn', href: CONTACTS.linkedIn },
+  { label: 'CV', href: CV_FILE, download: true },
+];
 
-  const [width, setWidth] = useState(0);
-  const isMobile = width < 640;
-
-  // responsive logic
-  useEffect(() => {
-    const updateWidth = () => {
-      if (containerRef.current) {
-        setWidth(containerRef.current.getBoundingClientRect().width);
-      }
-    };
-
-    updateWidth();
-    window.addEventListener('resize', updateWidth);
-    return () => window.removeEventListener('resize', updateWidth);
-  }, []);
-
-  useFooterAnimation({
-    containerRef,
-    svgRef,
-    textRef,
-    flowerRefs,
-  });
-
-  const currentYear = new Date().getFullYear();
-  const textColor =
-    mainColor === '#171717' ? 'text-neutral-100' : 'text-neutral-900';
-  const pillBg =
-    mainColor === '#171717' ? 'bg-neutral-900/60' : 'bg-neutral-100/60';
-  const circles = isMobile ? circlesMobile : circlesDesktop;
-  const viewBox = isMobile ? '0 0 214 71' : '0 0 550 101';
+export default function Footer({ className = '' }: { className?: string }) {
+  const nameRef = useRef<HTMLParagraphElement>(null);
+  useFooterRise(nameRef);
 
   return (
-    <div
-      ref={containerRef}
-      className='absolute bottom-0 left-0 w-full h-[20vh] z-10 overflow-visible'
-    >
-      {/* Responsive SVG background */}
-      <svg
-        ref={svgRef}
-        viewBox={viewBox}
-        xmlns='http://www.w3.org/2000/svg'
-        className='absolute w-full h-full'
-        preserveAspectRatio='none'
-      >
-        {circles.map((c, i) => (
-          <circle
-            key={i}
-            cx={c.cx}
-            cy={c.cy}
-            r={c.r}
-            fill={mainColor}
-            stroke={mainColor}
-          />
-        ))}
-      </svg>
-
-      {flowerConfigs.map(({ variant, size, position }, i) => (
-        <div
-          key={i}
-          ref={(el) => {
-            if (el) flowerRefs.current[i] = el;
-          }}
-          className={`absolute ${position}`}
-        >
-          <Flower variant={variant as FlowerVariant} size={size} delay={0} />
-        </div>
-      ))}
-
-      {/* Footer text & links */}
-      <div
-        ref={textRef}
-        className={`absolute bottom-0 left-0 w-full flex flex-col lg:flex-row items-center justify-between px-4 lg:px-10 pb-4  tracking-wide font-holtwood z-20 gap-2   ${textColor}`}
-      >
-        {/* Desktop: Left-aligned pills */}
-        <span
-          className={`px-3 py-1 rounded-2xl cursor-pointer text-sm lg:text-base min-[320px]:hidden lg:block ${pillBg}`}
-          onClick={footerItems.clickFunc}
-        >
-          {footerItems.siteName}
+    <footer className={`relative overflow-hidden ${className}`}>
+      <div className='relative z-10 mx-[clamp(16px,6.5vw,96px)] flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-current/15 py-6'>
+        <nav className='flex flex-wrap gap-x-6 gap-y-2 text-[13px] uppercase tracking-[0.14em]'>
+          {LINKS.map(({ label, href, download }) => (
+            <a
+              key={label}
+              href={href}
+              download={download || undefined}
+              target={
+                download || href.startsWith('mailto:') ? undefined : '_blank'
+              }
+              rel='noopener noreferrer'
+              className={`relative transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-center after:scale-x-0 after:bg-current after:transition-transform after:duration-400 hover:text-[#ff6fb5] hover:after:scale-x-100 ${download ? 'download' : ''}`}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <span className='text-xs uppercase tracking-[0.2em] opacity-60'>
+          Sofia · © {new Date().getFullYear()}
         </span>
-        <span
-          className={`px-3 py-1 rounded-2xl text-sm lg:text-base min-[320px]:hidden lg:block ${pillBg}`}
-        >
-          by {footerItems.linkedIn}
-        </span>
-
-        {/* Mobile: Full-width justified */}
-        <div className='lg:hidden min-[320px]:flex flex-row w-screen justify-between'>
-          <span
-            className={`px-3 py-1 rounded-2xl w-min cursor-pointer min-[320px]:text-xs sm:text-lg md:text-base  ${pillBg}`}
-            onClick={footerItems.clickFunc}
-          >
-            {footerItems.siteName}
-          </span>
-          <span
-            className={`px-3 py-1 rounded-2xl w-min min-[320px]:text-xs sm:text-lg md:text-base  ${pillBg}`}
-          >
-            by {footerItems.linkedIn}
-          </span>
-        </div>
-
-        {/* Copyright */}
-        <span
-          className={`px-3 py-1 rounded-2xl min-[320px]:text-xs sm:text-lg md:text-base ${pillBg}`}
-        >
-          © {currentYear} all rights reserved
-        </span>
+        <ArrowButton
+          to='up'
+          onClick={scrollToTop}
+          aria-label='Back to top'
+          className='transition-[translate] duration-300 hover:-translate-y-0.5'
+        />
       </div>
-    </div>
+      <p
+        ref={nameRef}
+        className='-mb-[0.2em] flex justify-between px-[1vw] font-holtwood text-[18.6vw] leading-[0.8] uppercase select-none'
+      >
+        <JellyLetters lines={['smllns']} spread />
+      </p>
+    </footer>
   );
 }

@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect } from 'react';
-import { slideHeadingIn } from '@/helpers/slideHeadingIn';
+import { slideHeadingIn } from '@/helpers/project/slideHeadingIn';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,13 +41,13 @@ export function useProjectShowreelAnimation(
           },
         });
 
-        // nothing plays by itself: the viewer starts the clip
+        // no autoplay: the viewer starts the clip
         if (calm) {
           video.controls = true;
           return;
         }
 
-        // the clip runs only while it's on screen
+        // the clip plays only while on screen
         const watch = new IntersectionObserver(([entry]) =>
           entry.isIntersecting ? video.play().catch(() => {}) : video.pause(),
         );
@@ -55,9 +55,8 @@ export function useProjectShowreelAnimation(
 
         slideHeadingIn(section, 'top 50%', 'top 35%');
 
-        // the frame opens from a small window to the full width as it scrolls in
-        // the frame's own corners: a phone's on phones when there is a
-        // phone recording
+        // the frame opens from a small window to full width
+        // corners match the phone when it's a phone recording
         const radius = parseFloat(getComputedStyle(frame).borderTopLeftRadius);
         const inset = isMobile ? '18% 26%' : '14% 20%';
         gsap
@@ -76,7 +75,7 @@ export function useProjectShowreelAnimation(
           )
           .fromTo(video, { scale: 1.3 }, { scale: 1, ease: 'none' }, 0);
 
-        // on the way out it closes into a small window again, as the light page comes in
+        // on the way out it shrinks back to a small window
         gsap
           .timeline({
             scrollTrigger: {

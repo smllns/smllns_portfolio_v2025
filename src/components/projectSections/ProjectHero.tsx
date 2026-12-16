@@ -2,16 +2,17 @@
 import Image from 'next/image';
 import React, { useRef } from 'react';
 import { useProjectHeroAnimation } from '@/hooks/useProjectHeroAnimation';
-import AnimatedButton from '../AnimatedButton';
+import BackButton from '../BackButton';
 import LiveLink from '../LiveLink';
 
 interface ProjectHeroProps {
   text: string;
   link: string;
   image: string;
+  color: string;
 }
 
-const ProjectHero: React.FC<ProjectHeroProps> = ({ text, link, image }) => {
+const ProjectHero: React.FC<ProjectHeroProps> = ({ text, link, image, color }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -23,18 +24,15 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({ text, link, image }) => {
       ref={containerRef}
       className='relative p-8 text-center bg-neutral-100 h-dvh overflow-hidden'
     >
-      {/* Back Button */}
       <div ref={btnRef} className='absolute top-4 left-4'>
-        <AnimatedButton text='←' />
+        <BackButton color={color} />
       </div>
 
-      {/* Text Content */}
       <div className='absolute min-[320px]:bottom-[10vh] sm:bottom-[15vh] left-4 flex flex-col items-start justify-start w-fit'>
         <h1 className='split-title min-[320px]:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-holtwood mb-6 min-[320px]:w-full md:w-[70vw] max-w-[700px] text-start z-20 mix-blend-difference leading-[1.1]'>
           {text}
         </h1>
 
-        {/* Live Version Link */}
         <LiveLink
           href={link}
           text={text}
@@ -42,7 +40,6 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({ text, link, image }) => {
         />
       </div>
 
-      {/* Background Image */}
       <div
         ref={imageRef}
         className='absolute w-full min-[320px]:top-[40%] sm:top-1/2 left-[30vw] -translate-y-1/2 z-10 opacity-0 will-change-transform'

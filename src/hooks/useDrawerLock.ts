@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-// While the drawer is open the page behind it stays put, and any try at scrolling, a swipe or a wheel turn, closes the drawer instead.
+// while the drawer is open the page stays put, and trying to scroll closes the drawer
 export const useDrawerLock = (
   isOpen: boolean,
   overlayRef: React.RefObject<HTMLDivElement | null>,

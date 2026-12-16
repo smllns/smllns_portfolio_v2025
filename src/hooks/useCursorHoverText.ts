@@ -1,76 +1,46 @@
+// the tag at the cursor: fades in over things with something to say, pink over things to grab
 import { useEffect } from 'react';
-import { gsap } from 'gsap';
+import { rollTo } from '@/helpers/rollText';
 
-type HoverMap = Record<string, string>;
-
-const HOVER_TEXT: HoverMap = {
+const HOVER_TEXT: Record<string, string> = {
   '.grabme': 'grab me',
   '.read': 'checkout my goodreads',
   '.watch': 'visit my letterboxd',
-  '.avatar': 'spin me',
   '.livevers': 'see it in action',
   '.codelink': 'check out the code',
   '.learn': 'click to learn more',
+  '.download': 'click to download',
 };
+const PINK = ['.grabme'];
 
 export const useCursorHoverText = (
   labelRef: React.RefObject<HTMLDivElement | null> | null
 ) => {
   useEffect(() => {
-    if (!labelRef || !labelRef.current) return;
+    const label = labelRef?.current;
+    const slot = label?.querySelector<HTMLElement>('.who');
+    if (!label || !slot) return;
 
-    const handleEnter = (e: PointerEvent) => {
+    const over = (e: PointerEvent) => {
       const el = e.target as HTMLElement;
       const selector = Object.keys(HOVER_TEXT).find((s) => el.closest(s));
-      if (!selector) return;
-
-      const text = HOVER_TEXT[selector];
-      labelRef.current!.textContent = text;
-
-      const isDark = [
-        '.read',
-        '.watch',
-        '.avatar',
-        '.livevers',
-        '.codelink',
-        '.learn',
-      ].includes(selector);
-      gsap.set(labelRef.current, {
-        backgroundColor: isDark ? '#000000c7' : 'rgba(255,255,255,0.8)',
-        color: isDark ? '#fff' : '#000',
-        left: selector === '.grabme' ? '90px' : '120px',
-      });
-
-      gsap.to(labelRef.current, {
-        opacity: 1,
-        y: -30,
-        duration: 0.3,
-        ease: 'power2.out',
-      });
+      if (!selector) {
+        label.classList.remove('on');
+        return;
+      }
+      rollTo(slot, HOVER_TEXT[selector]);
+      label.classList.toggle('named', PINK.includes(selector));
+      label.classList.add('on');
+    };
+    const away = (e: PointerEvent) => {
+      if (!e.relatedTarget) label.classList.remove('on');
     };
 
-    const handleLeave = (e: PointerEvent) => {
-      const el = e.target as HTMLElement;
-      const selector = Object.keys(HOVER_TEXT).find((s) => el.closest(s));
-      if (!selector) return;
-      // moving onto something inside the same element isn't leaving it
-      const to = e.relatedTarget as HTMLElement | null;
-      if (to?.closest(selector) === el.closest(selector)) return;
-
-      gsap.to(labelRef.current, {
-        opacity: 0,
-        y: 0,
-        duration: 0.3,
-        ease: 'power2.in',
-      });
-    };
-
-    window.addEventListener('pointerover', handleEnter);
-    window.addEventListener('pointerout', handleLeave);
-
+    window.addEventListener('pointerover', over);
+    document.addEventListener('pointerout', away);
     return () => {
-      window.removeEventListener('pointerover', handleEnter);
-      window.removeEventListener('pointerout', handleLeave);
+      window.removeEventListener('pointerover', over);
+      document.removeEventListener('pointerout', away);
     };
   }, [labelRef]);
 };

@@ -10,18 +10,20 @@ export default function MobileDrawer({
   setIsDrawerOpen,
   tool,
   nameColor,
+  compact = false,
 }: {
   isDrawerOpen: boolean;
   setIsDrawerOpen: (v: boolean) => void;
   tool: DrawerTool | null;
   nameColor: string;
+  compact?: boolean;
 }) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [isMounted, setIsMounted] = useState(false);
 
-  // Mount drawer only when opened at least once
+  // mount the drawer only once it has been opened
   useEffect(() => {
     if (isDrawerOpen) {
       setIsMounted(true);
@@ -42,7 +44,6 @@ export default function MobileDrawer({
   const close = useCallback(() => setIsDrawerOpen(false), [setIsDrawerOpen]);
   useDrawerLock(isDrawerOpen && isMounted, overlayRef, close);
 
-  // Don't render until mounted and a tool is picked
   if (!isMounted || !tool) return null;
 
   return (
@@ -71,7 +72,11 @@ export default function MobileDrawer({
               id='tech-drawer-title'
               className={`mt-2 font-holtwood uppercase leading-tight wrap-anywhere ${
                 // long names step down a size so they don't break mid-word
-                tool.title.length > 12 ? 'text-xl' : 'text-3xl'
+                compact
+                  ? 'text-lg'
+                  : tool.title.length > 12
+                    ? 'text-xl'
+                    : 'text-3xl'
               }`}
               style={{ color: nameColor }}
             >

@@ -10,7 +10,7 @@ type ProjectBehindProps = {
   color: string;
 };
 
-// The hard parts of the build. On desktop the section holds still and the stories slide past sideways; on phones they stack
+// the hard parts of the build: they slide sideways on desktop and stack on phones
 const ProjectBehind = ({ stories, color }: ProjectBehindProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   useProjectBehindAnimation(sectionRef);

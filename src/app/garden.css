@@ -1,0 +1,126 @@
+/* the home page hero: name on the left, the flower plate on the right */
+.garden {
+  --accent: #ff6fb5;
+  --ink: #f5f5f5;
+  --muted: #a3a3a3;
+  --plate: clamp(220px, min(33vw, 58vh), 520px);
+  --plate-x: 75.7%;
+  --plate-y: 40%;
+  --gutter: clamp(16px, 6.7vw, 96px);
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #171717;
+  color: var(--ink);
+  user-select: none;
+  touch-action: pan-y;
+}
+.garden.ready {
+  cursor: pointer;
+}
+.garden.carrying,
+.garden.carrying * {
+  cursor: grabbing;
+}
+
+/* words appear letter by letter */
+.hero-w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero-c {
+  display: inline-block;
+  opacity: 0;
+}
+
+.garden-left {
+  position: absolute;
+  left: var(--gutter);
+  top: 0;
+  bottom: 40px;
+  width: min(760px, 58vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  z-index: 30;
+  pointer-events: none;
+}
+.garden-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.garden-role {
+  font-family: var(--font-holtwood);
+  font-size: clamp(16px, 1.7vw, 24px);
+  text-transform: uppercase;
+}
+.garden-name {
+  font-family: var(--font-holtwood);
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 72px);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+/* a dark glow keeps the words readable over flowers; one shadow per block, not per letter */
+.garden-left,
+.garden-tag,
+.garden-count,
+.garden-acts,
+.garden-desk {
+  filter: drop-shadow(0 0 5px rgba(23, 23, 23, 0.9)) drop-shadow(0 0 22px rgba(23, 23, 23, 0.85));
+}
+.garden-name .line {
+  display: block;
+  padding-bottom: 0.06em;
+  white-space: nowrap;
+}
+/* name's letters turn pink on hover */
+.garden-name .hero-c {
+  pointer-events: auto;
+}
+.garden.ready .garden-name .hero-c {
+  transition: color 0.9s;
+}
+/* mouse only: a tap would leave the letter pink */
+@media (hover: hover) {
+  .garden.ready .garden-name .hero-c:hover {
+    color: var(--accent);
+    transition: color 0.15s;
+  }
+}
+.garden.carrying .garden-name .hero-c {
+  pointer-events: none;
+}
+.garden-hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.garden-count {
+  position: absolute;
+  right: var(--gutter);
+  top: 64px;
+  text-align: right;
+  z-index: 30;
+  pointer-events: none;
+}
+.garden-count b {
+  display: block;
+  font-family: var(--font-holtwood);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;
+  transition: color 0.5s;
+}
+/* nothing planted yet */
+.garden-count b.empty {
+  color: #6e6e6e;
+}
+.garden-count > span {
+  font-size: 14px;
+  color: var(--muted);
+}

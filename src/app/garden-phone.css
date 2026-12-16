@@ -1,0 +1,84 @@
+/* home hero on phones: the plate on top, the words underneath */
+@media (max-width: 768px) {
+  .garden {
+    --plate: min(60vw, 32dvh);
+    --plate-x: 50%;
+    --plate-y: 26%;
+  }
+  .garden-left {
+    top: calc(var(--plate-y) + var(--plate) / 2 + 44px + 8.5dvh);
+    bottom: auto;
+    justify-content: flex-start;
+    width: calc(100% - 2 * var(--gutter));
+    gap: 12px;
+  }
+  /* a light role line, so only name is heavy */
+  .garden-role {
+    font-family: var(--font-roboto);
+    font-size: 14px;
+    letter-spacing: 0.16em;
+  }
+  .garden-name {
+    font-size: clamp(24px, 8vw, 44px);
+  }
+  .garden-count {
+    top: 20px;
+  }
+  .garden-count b {
+    font-size: 32px;
+  }
+  .garden-tag {
+    top: calc(var(--plate-y) + var(--plate) / 2 + 12px);
+    padding-top: 10px;
+  }
+  /* a tap on the flower name opens a drawer */
+  .garden-card {
+    display: none;
+  }
+  /* the orchid note: a short line under its name, off to the right */
+  .garden-desk {
+    left: auto;
+    right: var(--gutter);
+    top: calc(var(--plate-y) + var(--plate) / 2 + 52px);
+    width: auto;
+    white-space: nowrap;
+    font-size: 19px;
+    rotate: -1.5deg;
+  }
+  .garden-desk .long {
+    display: none;
+  }
+  .garden-desk .short {
+    display: inline;
+  }
+  .garden-desk svg.short {
+    display: block;
+    position: absolute;
+    right: -4px;
+    bottom: 100%;
+    width: 50px;
+    height: 90px;
+  }
+  .garden-down {
+    left: calc(50% - 22px);
+    bottom: 6dvh;
+  }
+  /* plant/clear move to the top left, since the flower now sits under the count */
+  .garden-acts {
+    top: 20px;
+    right: auto;
+    left: var(--gutter);
+    align-items: flex-start;
+  }
+  .garden-loading {
+    justify-content: flex-end;
+    padding-bottom: 14dvh;
+  }
+}
+
+/* short phones: less space, so the hint still fits above the button */
+@media (max-width: 768px) and (max-height: 700px) {
+  .garden-left {
+    top: calc(var(--plate-y) + var(--plate) / 2 + 54px + 6dvh);
+  }
+}

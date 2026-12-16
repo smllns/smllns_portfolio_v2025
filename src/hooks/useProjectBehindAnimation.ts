@@ -1,9 +1,9 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect } from 'react';
-import { revealStoryOnPhone } from '@/helpers/revealStoryOnPhone';
-import { clearBehindOnLeave } from '@/helpers/clearBehindOnLeave';
-import { slideHeadingIn } from '@/helpers/slideHeadingIn';
+import { revealStoryOnPhone } from '@/helpers/project/revealStoryOnPhone';
+import { clearBehindOnLeave } from '@/helpers/project/clearBehindOnLeave';
+import { slideHeadingIn } from '@/helpers/project/slideHeadingIn';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,10 +36,9 @@ export function useProjectBehindAnimation(
         slideHeadingIn(section, 'top 70%', 'top 35%');
 
         if (isDesktop) {
-          // the section holds still while the stories slide past, each
-          // picture drifting at its own pace and each text following in
+          // the section holds still while the stories slide past
           const distance = () => track.scrollWidth - window.innerWidth;
-          // once the scroll stops, it settles on the nearest story
+          // snap to the nearest story when the scroll stops
           const stops = q('[data-behind-story]').length - 1;
           const slide = gsap.to(track, {
             x: () => -distance(),

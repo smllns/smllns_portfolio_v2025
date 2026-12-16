@@ -10,7 +10,7 @@ const SCROLL_KEYS = [
   'ArrowDown',
 ];
 
-// while the lightbox is open: Esc closes it, arrows go through the pictures, and the page under it doesn't scroll
+// while the lightbox is open: Esc closes, arrows switch pictures, the page doesn't scroll
 export const useLightboxControls = (
   isOpen: boolean,
   onClose: () => void,

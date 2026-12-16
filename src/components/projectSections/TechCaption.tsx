@@ -8,7 +8,7 @@ type TechCaptionProps = {
   nameColor: string;
 };
 
-// What the picked tool does, under a line of its own. Desktop only, phones read it in the drawer
+// what the picked tool does; desktop only, phones read it in the drawer
 const TechCaption = ({
   captionRef,
   place,

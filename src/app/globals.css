@@ -42,3 +42,113 @@ body {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* custom cursor: a dot and a trailing ring, inverted over the page with a difference blend */
+html.dot-cursor,
+html.dot-cursor * {
+  cursor: none !important;
+}
+.cursor {
+  --cursor: #fff;
+  mix-blend-mode: difference;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cursor-dot,
+.cursor-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--cursor);
+  scale: 1;
+  transition: scale 0.45s var(--ease), opacity 0.25s;
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--cursor);
+  scale: 1;
+  transition: scale 0.55s var(--ease), opacity 0.25s;
+}
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cursor);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+/* the ring fills over buttons and while dragging; kept light, as the fill inverts too */
+.cursor.is-over .cursor-ring::before { opacity: 0.12; }
+.cursor.is-down .cursor-ring::before,
+.cursor.is-carrying .cursor-ring::before { opacity: 0.28; }
+.cursor.is-over .cursor-ring { scale: 1.6; }
+.cursor.is-over .cursor-dot { scale: 0; }
+.cursor.is-down .cursor-ring { scale: 0.8; }
+.cursor.is-over.is-down .cursor-ring { scale: 1.3; }
+.cursor.is-carrying .cursor-ring { scale: 1.25; }
+.cursor.is-away .cursor-dot,
+.cursor.is-away .cursor-ring { opacity: 0; }
+
+/* a wobbling letter turns pink; mouse only, as a tap would leave it pink */
+.jelly-letter {
+  display: inline-block;
+  transition: color 0.9s;
+}
+@media (hover: hover) {
+  .jelly-letter:hover {
+    color: #ff6fb5;
+    transition: color 0.15s;
+  }
+}
+
+/* the tag that follows the pointer */
+.tag-pill {
+  display: flex;
+  pointer-events: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(23, 23, 23, 0.9);
+  border: 1px solid #f5f5f5;
+  color: #f5f5f5;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.35s, border-color 0.35s, text-shadow 0.35s;
+}
+.tag-pill .verb,
+.tag-pill .who { white-space: nowrap; }
+/* text that rolls over like a counter */
+.roll-box { position: relative; display: inline-block; white-space: nowrap; clip-path: inset(-0.2em 0); }
+.roll-word { display: inline-block; }
+.roll-word:not(:last-child) { position: absolute; left: 0; top: 0; }
+.tag-pill.named {
+  color: #ff6fb5;
+  border-color: #ff6fb5;
+  text-shadow: 0 0 12px rgba(255, 111, 181, 0.7);
+}
+.tag-pill.on { opacity: 1; }
+
+/* a flower growing in from nothing, in place, once (the 404 page's orchid, after its title) */
+@keyframes grow-in {
+  from {
+    scale: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grow-in {
+    animation: grow-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+  }
+  /* the 404 page's text waits for hooks/useLostReveal */
+  [data-lost] {
+    visibility: hidden;
+  }
+}

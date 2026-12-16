@@ -10,7 +10,7 @@ type LiveLinkProps = {
   className?: string;
 };
 
-// The live version link under a project's name 
+// link to the project's live version, under its name
 const LiveLink = ({
   href,
   label = 'Live Version',

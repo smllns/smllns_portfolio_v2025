@@ -1,4 +1,4 @@
-// smooth scrolling wrapper used on all pages
+// smooth scrolling on all pages
 'use client';
 import React, { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
@@ -22,7 +22,7 @@ export default function LenisWrapper({
     // so the back to top button can scroll smoothly too
     window.lenis = lenis;
 
-    // Connecting Lenis to ScrollTrigger with scrollerProxy
+    // connect Lenis to ScrollTrigger
     ScrollTrigger.scrollerProxy(document.body, {
       scrollTop(value) {
         if (value !== undefined) {
@@ -41,7 +41,6 @@ export default function LenisWrapper({
       pinType: document.body.style.transform ? 'transform' : 'fixed',
     });
 
-    // updating ScrollTrigger
     const raf = (time: number) => {
       lenis.raf(time);
       ScrollTrigger.update();

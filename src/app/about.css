@@ -1,0 +1,190 @@
+/* about section: greeting and facts on the left, flower portrait on the right */
+
+.about {
+  --pink: #ff6fb5;
+  --muted: #8a8a8a;
+  --rule: rgba(245, 245, 245, 0.14);
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 5vw;
+  align-items: center;
+  min-height: 100vh;
+  padding: 96px clamp(20px, 6.7vw, 96px);
+  background: #171717;
+  color: #f5f5f5;
+}
+.about-canvas {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.about-words,
+.about-portrait {
+  position: relative;
+  z-index: 1;
+}
+
+.about-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.about-hello {
+  margin: 18px 0 40px;
+  font-size: clamp(48px, 6.4vw, 100px);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+.about-facts {
+  max-width: 520px;
+  margin: 0;
+}
+.about-fact {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.about-fact:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.about-fact dt {
+  padding-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.about-fact dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.about-fact small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.about-link {
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+  transition: color 0.3s;
+}
+@media (hover: hover) {
+  .about-link:hover {
+    color: var(--pink);
+  }
+}
+
+.about-portrait {
+  justify-self: center;
+  margin: 0;
+}
+.about-slot {
+  width: min(620px, 45vw);
+  aspect-ratio: 1;
+}
+.about-tag {
+  position: relative;
+  width: 88%;
+  margin: 10px auto 0;
+  padding-top: 14px;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* the line above what I do, and the words that rise into view */
+.about-tag-rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: #f5f5f5;
+}
+.about-tag-words {
+  display: block;
+  overflow: hidden;
+}
+.about-tag-words > span {
+  display: inline-block;
+}
+
+/* phones: all on one screen, the greeting over the portrait. display: contents lets the pieces be reordered */
+@media (max-width: 767px) {
+  .about {
+    --hello: clamp(38px, 11.5vw, 52px);
+    /* how far the portrait runs under the greeting */
+    --under: calc(3 * var(--hello) + 20px);
+    --ph: min(104vw, max(220px, 100svh + var(--under) - 3.9 * var(--hello) - 375px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    min-height: 100svh;
+    padding: 36px 20px 28px;
+  }
+  .about-words,
+  .about-portrait {
+    display: contents;
+  }
+  .about-canvas {
+    z-index: 0;
+  }
+  .about-words > *,
+  .about-portrait > * {
+    position: relative;
+    z-index: 1;
+  }
+  .about-eyebrow {
+    order: 1;
+  }
+  .about-slot {
+    order: 2;
+    width: var(--ph);
+    align-self: center;
+  }
+  .about-hello {
+    order: 3;
+    margin: calc(var(--under) * -1) 0 0;
+    font-size: var(--hello);
+    text-shadow: 0 2px 18px rgba(23, 23, 23, 0.9);
+  }
+  .about-tag {
+    order: 4;
+    width: auto;
+    margin: 14px 0 0;
+    padding: 0;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-align: left;
+    color: var(--pink);
+    text-shadow: 0 1px 12px rgba(23, 23, 23, 0.95);
+  }
+  .about-tag-rule {
+    display: none;
+  }
+  .about-facts {
+    order: 5;
+    margin-top: 16px;
+  }
+  .about-fact {
+    grid-template-columns: 104px 1fr;
+    gap: 12px;
+    padding: 11px 0;
+  }
+  .about-fact dt {
+    font-size: 10.5px;
+  }
+  .about-fact dd {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .about-fact small {
+    font-size: 12px;
+  }
+}

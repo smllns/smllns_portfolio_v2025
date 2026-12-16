@@ -6,6 +6,9 @@ import { useCallback, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { routeColors } from '@/lib/routeColors';
 
+// the page's own path, without ?to=… or a #hash
+const pathOf = (link: string) => link.split(/[?#]/)[0];
+
 export default function PageTransition() {
   const router = useRouter();
   const pathname = usePathname();
@@ -25,7 +28,7 @@ export default function PageTransition() {
       isClosingRef.current = true;
       pendingPathRef.current = to;
 
-      const color = routeColors[to] || routeColors['/'];
+      const color = routeColors[pathOf(to)] || routeColors['/'];
       currentColorRef.current = color;
 
       gsap.set([overlayTop.current, overlayBottom.current], {
@@ -48,7 +51,6 @@ export default function PageTransition() {
     [router],
   );
 
-  // exporting global function
   useEffect(() => {
     window.pageTransition = (to: string) => startTransition(to);
     return () => {
@@ -60,7 +62,7 @@ export default function PageTransition() {
     const pending = pendingPathRef.current;
     if (!pending || !isClosingRef.current) return;
 
-    if (pathname === pending) {
+    if (pathname === pathOf(pending)) {
       if (!overlayTop.current || !overlayBottom.current) return;
 
       const tl = gsap.timeline({

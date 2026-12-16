@@ -1,0 +1,125 @@
+/* home hero, part 2: the pointer tag, planted flowers and the first-visit loader */
+
+/* the tag that follows the pointer */
+.garden-tagat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 40;
+}
+
+.garden-planted {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  z-index: 16;
+  will-change: transform;
+  transition: opacity 0.5s ease;
+}
+/* a flower under the words fades back so they stay readable */
+.garden-planted.under {
+  opacity: 0.28;
+}
+/* planted flowers go grey so only the plate flower has color. Both filters list the same steps so the change eases */
+.garden-planted img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.6)) grayscale(1) brightness(calc(var(--bright, 1) * 0.85))
+    contrast(0.9);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.7s ease;
+}
+.garden-planted.fresh img,
+.garden-planted.held img {
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.6)) grayscale(0) brightness(var(--bright, 1)) contrast(1);
+}
+@media (hover: hover) {
+  .garden-planted:hover img {
+    filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.6)) grayscale(0) brightness(var(--bright, 1)) contrast(1);
+    transform: scale(1.06) rotate(3deg);
+  }
+}
+.garden-planted.held {
+  cursor: grabbing;
+  z-index: 25;
+}
+.garden-planted.gone {
+  pointer-events: none;
+}
+
+/* first-visit loader; its blocks sit right on the page so the blend inverts it */
+.garden-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #171717;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* shown only when the head script marks a first visit */
+.garden-intro.boot {
+  display: none;
+}
+html.first-visit .garden-intro.boot {
+  display: block;
+}
+/* hidden until split into letters, my name doesn't flash in whole */
+.garden [data-letters]:not(.split) {
+  visibility: hidden;
+}
+.garden-intro.open {
+  background: transparent;
+}
+.garden-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding-left: clamp(16px, 6.7vw, 96px);
+  text-transform: uppercase;
+  color: #f5f5f5;
+}
+.garden-loading b {
+  font-family: var(--font-holtwood);
+  font-weight: 400;
+  font-size: clamp(96px, 11vw, 160px);
+  line-height: 1;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.garden-loading b i {
+  display: inline-block;
+  font-style: normal;
+}
+.garden-loading small {
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  color: #a3a3a3;
+}
+.garden-inv {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: #fff;
+  mix-blend-mode: difference;
+  z-index: 61;
+  transform-origin: left;
+  pointer-events: none;
+}
+.garden-inv.solid {
+  background: #e8e8e8;
+  mix-blend-mode: normal;
+}
+.garden-solo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  filter: brightness(var(--bright, 1));
+}

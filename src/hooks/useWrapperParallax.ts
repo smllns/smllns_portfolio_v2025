@@ -1,4 +1,4 @@
-// parallax animation for about section
+// parallax for the about section
 import gsap from 'gsap';
 import { useEffect } from 'react';
 

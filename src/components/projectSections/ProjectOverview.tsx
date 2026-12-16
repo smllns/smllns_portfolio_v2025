@@ -29,7 +29,6 @@ const ProjectOverview = ({
       ref={containerRef}
       className='relative flex flex-col md:flex-row items-center justify-center h-dvh px-8 overflow-hidden bg-neutral-900 transition-colors duration-200'
     >
-      {/* Images Column */}
       <div className='relative flex flex-col items-start justify-center w-1/2 min-[320px]:h-[50vh] md:h-[90dvh]'>
         <div className='relative flex flex-col items-start justify-center min-[320px]:h-[50vh] md:h-[90dvh]'>
           {pics.map((pic, i) => (
@@ -75,7 +74,6 @@ const ProjectOverview = ({
         </div>
       </div>
 
-      {/* Description */}
       <div
         ref={textRef}
         className='min-[320px]:w-full md:w-1/2 text-neutral-100 tracking-tight text-right flex flex-col items-end justify-end h-full min-[320px]:pb-10 md:pb-15'

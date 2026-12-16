@@ -7,5 +7,5 @@
     "project": "./tsconfig.json"
   },
   "rules": {},
-  "ignorePatterns": ["node_modules/", ".next/", "dist/"]
+  "ignorePatterns": ["node_modules/", ".next/", "dist/", "next-env.d.ts"]
 }

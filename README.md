@@ -1,6 +1,6 @@
 # Smllns Portfolio Website
 
-Welcome to my portfolio website! This project showcases my work, experience, and projects, wrapped in a sleek and modern design. The portfolio is built with **React (Next.js)** and **TypeScript**, and includes interactive features powered by **GSAP**, **Lenis**, **Tailwind CSS**, and **Rough Notation**. It is deployed live on **Vercel**.
+Welcome to my portfolio website! This project showcases my work, experience, and projects, wrapped in a sleek and modern design. The portfolio is built with **React (Next.js)** and **TypeScript**, and includes interactive features powered by **GSAP**, **Lenis** and **Tailwind CSS**. It is deployed live on **Vercel**.
 
 ---
 
@@ -15,6 +15,7 @@ Welcome to my portfolio website! This project showcases my work, experience, and
 - [About the Project](#about-the-project)
 - [Key Features](#key-features)
 - [Technologies Used](#technologies-used)
+- [Project Structure](#project-structure)
 - [Projects](#projects)
 - [Live Demo](#live-demo)
 - [Contact](#contact)
@@ -23,18 +24,19 @@ Welcome to my portfolio website! This project showcases my work, experience, and
 
 ## About the Project
 
-This portfolio serves as a platform to introduce myself and display some of my most recent and notable projects. It includes interactive UI elements, smooth animations, and responsive layouts to provide a seamless user experience. I focused on creating a unique and visually engaging design using **Tailwind CSS** for styling, **GSAP** for animations, **Lenis** for smooth scrolling, and **Rough Notation** for creative text highlighting.
+This portfolio serves as a platform to introduce myself and display some of my most recent and notable projects. It includes interactive UI elements, smooth animations, and responsive layouts to provide a seamless user experience. I focused on creating a unique and visually engaging design built around photographed flowers, using **Tailwind CSS** for styling, **GSAP** for animations and **Lenis** for smooth scrolling.
 
 ---
 
 ## Key Features
 
-- **Personal Introduction:** A section that introduces me, my background, and interests.
-- **Project Showcase:** Highlighted projects with detailed descriptions, live links, and interactive elements.
-- **Responsive Design:** Fully responsive to ensure an optimized experience on all devices.
-- **Smooth Animations:** Implemented using **GSAP** for fluid transitions and engaging interactions.
-- **Interactive Scroll:** Smooth scrolling powered by **Lenis**.
-- **Text Highlights:** Animated annotations using **Rough Notation**.
+- **Flower Garden:** The first screen. A flower spins on a plate, a click anywhere plants it and the next one spins up. Planted flowers can be picked up, thrown and pushed around, a whole bunch planted at once or cleared away.
+- **Portrait in Flowers:** The about section redraws my photo in small flowers on a canvas. It opens out of a bud as it scrolls into view, and the flowers part and come into colour under the cursor.
+- **Projects Index:** Every project on a row that lights up in its own color, with a large card of the one pointed at.
+- **Project Pages:** Each project's story, showreel, features and the technologies behind it, with scroll-driven animations.
+- **CV on the Page:** My experience on a sheet of paper, a business card that turns over, and the PDF to download.
+- **Smooth Motion:** Smooth scrolling with **Lenis** and scroll-triggered animations with **GSAP**, all of it calm when reduced motion is asked for.
+- **Responsive Design:** Its own layout for phones, not just a smaller desktop.
 
 ---
 
@@ -45,7 +47,6 @@ This portfolio serves as a platform to introduce myself and display some of my m
 - **Tailwind CSS:** Utility-first styling for flexible and responsive design.
 - **GSAP:** Advanced animations and scroll-triggered effects.
 - **Lenis:** Smooth and customizable scrolling.
-- **Rough Notation:** For animated text highlights and callouts.
 - **Vercel:** Hosting and deployment with optimized performance.
 
 ---

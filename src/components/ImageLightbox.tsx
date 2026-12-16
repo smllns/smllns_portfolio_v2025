@@ -41,12 +41,11 @@ export default function ImageLightbox({
 
   if (!shown) return null;
 
-  // the round light buttons: arrows either side, the cross in the corner
   const round =
     'absolute grid place-items-center w-12 h-12 rounded-full bg-neutral-100 text-neutral-900 font-holtwood text-xl cursor-pointer hover:scale-110 transition-transform duration-300';
   const arrow = `${round} top-1/2 -translate-y-1/2 z-10`;
 
-  // on the body, clear of the section's clipping and transforms
+  // portalled to the body, clear of the section's clipping and transforms
   return createPortal(
     <div
       ref={overlayRef}

@@ -8,7 +8,7 @@ import TechMapColumn from './TechMapColumn';
 import SectionHeader from './SectionHeader';
 import TechCaption from './TechCaption';
 import { inkOnDark } from '@/helpers/readableInk';
-import { titleTints } from '@/helpers/noteShades';
+import { titleTints } from '@/helpers/project/noteShades';
 
 type ProjectTechnologiesProps = {
   technologies: { title: string; layer: TechLayer; description: string }[];
@@ -111,7 +111,6 @@ const ProjectTechnologies = ({
       ref={sectionRef}
       className='relative flex min-h-dvh flex-col items-center overflow-hidden bg-neutral-100 px-[clamp(16px,6.5vw,96px)] gap-10 pb-[8vh] pt-[10vh]'
     >
-      {/* Background overlay */}
       <div
         ref={overlayRef}
         className='absolute top-0 left-0 h-full w-full bg-neutral-900 translate-x-full'
@@ -166,7 +165,6 @@ const ProjectTechnologies = ({
         {caption}
       </div>
 
-      {/* Mobile Drawer */}
       <MobileDrawer
         isDrawerOpen={isDrawerOpen}
         setIsDrawerOpen={setIsDrawerOpen}

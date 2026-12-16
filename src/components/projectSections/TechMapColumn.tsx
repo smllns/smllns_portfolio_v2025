@@ -16,7 +16,7 @@ type TechMapColumnProps = {
   color: string;
 };
 
-// One part of the tech map: where these tools run, and the tools as plain words to pick. Motion tools get a dashed underline
+// one part of the tech map: where the tools run and the tools to pick; motion tools get a dashed underline
 const TechMapColumn = ({
   title,
   tools,

@@ -17,7 +17,7 @@ export const useProjectHeroAnimation = ({
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
-      // Split text lines and wrap each in overflow-hidden div
+      // each line in an overflow-hidden wrapper, so it can slide up out of view
       const split = new SplitText('.split-title', { type: 'lines' });
       const maskWraps: HTMLDivElement[] = [];
 
@@ -30,7 +30,6 @@ export const useProjectHeroAnimation = ({
         maskWraps.push(wrap);
       });
 
-      // Animate text lines
       tl.fromTo(
         split.lines,
         { yPercent: 100, opacity: 0 },
@@ -38,7 +37,6 @@ export const useProjectHeroAnimation = ({
         0.2
       );
 
-      // Animate "Live Version" block
       tl.fromTo(
         '.livevers',
         { y: 50, opacity: 0 },
@@ -46,7 +44,6 @@ export const useProjectHeroAnimation = ({
         '-=1'
       );
 
-      // Animate back button
       tl.fromTo(
         btnRef.current,
         { scale: 0, opacity: 0 },
@@ -54,7 +51,6 @@ export const useProjectHeroAnimation = ({
         '-=1'
       );
 
-      // Animate image entrance
       tl.fromTo(
         imageRef.current,
         { xPercent: 50, opacity: 0, scale: 0.5 },
@@ -68,7 +64,7 @@ export const useProjectHeroAnimation = ({
         '-=1'
       );
 
-      // Parallax scroll effect (responsive)
+      // parallax on scroll
       const mm = gsap.matchMedia();
 
       mm.add(
@@ -92,7 +88,6 @@ export const useProjectHeroAnimation = ({
         }
       );
 
-      // Store matchMedia for cleanup
       return { mm };
     }, containerRef);
 

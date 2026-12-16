@@ -9,7 +9,7 @@ import {
   paperStyles,
 } from '@/lib/featuresElements';
 import React, { useRef } from 'react';
-import { noteShades } from '@/helpers/noteShades';
+import { noteShades } from '@/helpers/project/noteShades';
 import SectionHeader from './SectionHeader';
 
 type ProjectFeature = {
@@ -40,7 +40,6 @@ const ProjectFeatures = ({ text, features, color }: ProjectFeaturesProps) => {
         className='mx-auto mb-16 max-w-7xl sm:mb-24'
       />
 
-      {/* Paper notes */}
       <div className='mx-auto grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12 xl:grid-cols-4'>
         {features.map((feature, i) => {
           const style = paperStyles[i % paperStyles.length];
@@ -62,13 +61,11 @@ const ProjectFeatures = ({ text, features, color }: ProjectFeaturesProps) => {
                   style.offset,
                 ].join(' ')}
               >
-                {/* Paper tape */}
                 <div
                   aria-hidden='true'
                   className='absolute left-1/2 top-0 z-10 h-7 w-20 -translate-x-1/2 -translate-y-1/3 rotate-[-5deg] bg-white/30 shadow-sm backdrop-blur-[1px]'
                 />
 
-                {/* Paper */}
                 <div
                   className={[
                     'relative flex min-h-56 flex-col',
@@ -82,7 +79,7 @@ const ProjectFeatures = ({ text, features, color }: ProjectFeaturesProps) => {
                     backgroundColor: shades[i % shades.length],
                   }}
                 >
-                  {/* Subtle paper grain */}
+                  {/* paper grain */}
                   <div
                     aria-hidden='true'
                     className='pointer-events-none absolute inset-0 opacity-[0.4]'

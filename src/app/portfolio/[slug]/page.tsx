@@ -3,7 +3,6 @@ import LenisWrapper from '@/components/LenisWrapper';
 import ProjectFeatures from '@/components/projectSections/ProjectFeatures';
 import ProjectOverview from '@/components/projectSections/ProjectOverview';
 import { notFound } from 'next/navigation';
-import Footer from '@/components/Footer';
 import PageWithLoader from '@/components/PageWithLoader';
 import ProjectHero from '@/components/projectSections/ProjectHero';
 import ProjectTechnologies from '@/components/projectSections/ProjectTechnologies';
@@ -12,8 +11,18 @@ import ProjectFacts from '@/components/projectSections/ProjectFacts';
 import ProjectShowreel from '@/components/projectSections/ProjectShowreel';
 import ProjectBehind from '@/components/projectSections/ProjectBehind';
 import { routeColors } from '@/lib/routeColors';
-import { otherProjects } from '@/lib/otherProjects';
+import { projectIndex } from '@/lib/projectIndex';
 import ScrollTopButton from '@/components/ScrollTopButton';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = portfolioItems.find((item) => item.slug === slug);
+  return project ? { title: project.text } : {};
+}
 
 export default async function ProjectPage({
   params,
@@ -27,12 +36,13 @@ export default async function ProjectPage({
 
   return (
     <LenisWrapper>
-      <main className='min-h-dvh overflow-hidden w-screen relative '>
+      <main className='min-h-dvh overflow-clip w-screen relative '>
         <PageWithLoader>
           <ProjectHero
             text={project.text}
             link={project.link}
             image={project.image}
+            color={color}
           />
           <ProjectFacts
             color={color}
@@ -66,10 +76,7 @@ export default async function ProjectPage({
             color={color}
             brightColor={project.brightColor}
           />
-          <ProjectMore projects={otherProjects(slug)} />
-          <div className='block sm:hidden h-[20vh] bg-neutral-100'>
-            <Footer />
-          </div>
+          <ProjectMore projects={projectIndex(slug)} />
         </PageWithLoader>
         <ScrollTopButton color={color} />
       </main>

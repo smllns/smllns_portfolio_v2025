@@ -1,0 +1,162 @@
+/* home hero, part 3: the plant/clear words, the plate flower and its name */
+
+/* plant and clear, under the count */
+.garden-acts {
+  position: absolute;
+  right: var(--gutter);
+  top: 140px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.garden.ready .garden-acts {
+  opacity: 1;
+}
+.garden.ready .garden-acts button {
+  pointer-events: auto;
+}
+.garden-acts button {
+  padding: 4px 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.garden-acts button > span {
+  display: inline-block;
+  width: 1.4em;
+  text-align: center;
+}
+@media (hover: hover) {
+  .garden-acts button:hover {
+    color: var(--accent);
+  }
+}
+.garden-acts button:focus-visible {
+  color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+.garden-acts button:disabled {
+  color: #6e6e6e;
+  cursor: default;
+}
+
+/* pink on press, then fades back */
+.garden-acts button.pressed {
+  color: var(--accent);
+  transition: none;
+}
+.garden-acts button.fading {
+  transition: color 0.8s ease;
+}
+
+.garden-plate {
+  position: absolute;
+  left: calc(var(--plate-x) - var(--plate) / 2);
+  top: calc(var(--plate-y) - var(--plate) / 2);
+  width: var(--plate);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  z-index: 20;
+  pointer-events: none;
+}
+.garden-plate::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border: 1px dashed #333;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.garden-plate.on::before {
+  opacity: 1;
+}
+.garden-plate img {
+  position: absolute;
+  width: 100%;
+  filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6)) brightness(var(--bright, 1));
+  pointer-events: auto;
+  cursor: pointer;
+  /* vertical swipes still scroll the page; a sideways drag picks the flower up */
+  touch-action: pan-y;
+  transition:
+    scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    rotate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.6s;
+}
+
+/* hover lift, mouse only: on phones a tap leaves hover stuck and the flower jumps */
+@media (hover: hover) {
+  .garden-plate img:hover {
+    scale: 1.07;
+    rotate: 6deg;
+    filter: drop-shadow(0 56px 60px rgba(0, 0, 0, 0.7)) brightness(calc(var(--bright, 1) * 1.08));
+  }
+}
+
+.garden-tag {
+  position: absolute;
+  left: calc(var(--plate-x) - var(--plate) / 2);
+  top: calc(var(--plate-y) + var(--plate) / 2 + 22px);
+  width: var(--plate);
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-top: 14px;
+  z-index: 30;
+  pointer-events: none;
+}
+.garden-tag::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-top: 1px solid var(--ink);
+  transform-origin: center;
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.garden-tag.on::before {
+  transform: none;
+}
+
+/* the flower name, a button; the dotted line hints there's more */
+.garden-flower {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 2px;
+  border-bottom: 1px dotted transparent;
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    border-color 0.8s ease 0.45s;
+}
+.garden-tag.on .garden-flower {
+  border-bottom-color: rgba(245, 245, 245, 0.45);
+}
+.garden.ready .garden-flower {
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .garden-flower:hover {
+    color: var(--accent);
+  }
+}
+.garden-flower:focus-visible {
+  color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}

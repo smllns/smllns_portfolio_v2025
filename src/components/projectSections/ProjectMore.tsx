@@ -4,12 +4,12 @@ import Image from 'next/image';
 import Footer from '../Footer';
 import { useRouter } from 'next/navigation';
 import { useProjectMoreAnimation } from '@/hooks/useProjectMoreAnimation';
-import type { OtherProject } from '@/lib/otherProjects';
+import type { IndexedProject } from '@/lib/projectIndex';
 import SectionHeader from './SectionHeader';
 import MoreRow from './MoreRow';
 import { navigateTo } from '@/helpers/navigateTo';
 
-const ProjectMore = ({ projects }: { projects: OtherProject[] }) => {
+const ProjectMore = ({ projects }: { projects: IndexedProject[] }) => {
   const router = useRouter();
   const sectionRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -26,7 +26,7 @@ const ProjectMore = ({ projects }: { projects: OtherProject[] }) => {
   return (
     <div
       ref={sectionRef}
-      className='relative flex min-h-dvh flex-col gap-8 overflow-hidden bg-neutral-100 px-[clamp(16px,6.5vw,96px)] pt-[10vh] pb-16 text-neutral-900 sm:pb-[calc(20vh+16px)]'
+      className='relative flex flex-col sm:min-h-dvh gap-8 overflow-hidden bg-neutral-100 px-[clamp(16px,6.5vw,96px)] pt-[10vh] text-neutral-900'
     >
       <SectionHeader
         eyebrow='Keep exploring'
@@ -62,7 +62,7 @@ const ProjectMore = ({ projects }: { projects: OtherProject[] }) => {
         <div
           ref={peekRef}
           aria-hidden
-          className='pointer-events-none invisible absolute left-0 top-0 hidden aspect-16/10 w-[clamp(200px,20vw,300px)] overflow-hidden rounded-2xl shadow-[0_24px_50px_rgba(0,0,0,0.25)] md:block'
+          className='pointer-events-none invisible absolute left-0 top-0 z-10 hidden aspect-16/10 w-[clamp(200px,20vw,300px)] overflow-hidden rounded-2xl shadow-[0_24px_50px_rgba(0,0,0,0.25)] md:block'
         >
           {projects.map((project, i) => (
             <Image
@@ -77,10 +77,7 @@ const ProjectMore = ({ projects }: { projects: OtherProject[] }) => {
         </div>
       </div>
 
-      {/* Desktop Footer */}
-      <div className='hidden sm:block'>
-        <Footer />
-      </div>
+      <Footer className='-mx-[clamp(16px,6.5vw,96px)] mt-auto pt-2 sm:pt-[8vh]' />
     </div>
   );
 };

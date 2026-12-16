@@ -11,7 +11,7 @@ type SectionHeaderProps = {
   noteRef?: React.Ref<HTMLParagraphElement>;
 };
 
-// A section's opening: a small label and the title on the left, a short note on the right
+// section header: a small label and title on the left, a short note on the right
 const SectionHeader = ({
   eyebrow,
   title,

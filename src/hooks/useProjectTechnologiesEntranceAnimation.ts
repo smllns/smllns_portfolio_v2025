@@ -15,7 +15,6 @@ export const useProjectTechnologiesEntranceAnimation = (
 
     if (!section || !overlay || !h1 || !p) return;
 
-    // Main entrance timeline
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
@@ -25,10 +24,9 @@ export const useProjectTechnologiesEntranceAnimation = (
       },
     });
 
-    // Overlay slide in
     tl.to(overlay, { x: 0, ease: 'power2.out' });
 
-    // Title and note slide in from opposite sides together with the dark background, and settle a little before it does
+    // title and note slide in from opposite sides with the dark background
     const text = gsap.timeline({
       scrollTrigger: {
         trigger: section,

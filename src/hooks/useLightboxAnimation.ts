@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { useEffect } from 'react';
 
-// lightbox in and out: the dark backdrop fades, the picture rises and grows into place
+// lightbox in and out: the backdrop fades, the picture rises and grows
 export const useLightboxAnimation = (
   isOpen: boolean,
   overlayRef: React.RefObject<HTMLDivElement | null>,

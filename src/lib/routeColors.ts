@@ -1,4 +1,4 @@
-// Each page's own colour: the page transition washes over in it, and a project's facts block sits on it
+// each page's color, for the page transition and project facts
 export const routeColors: Record<string, string> = {
   '/portfolio/lunera': '#1a00c6',
   '/portfolio/blobui': '#8cd573',

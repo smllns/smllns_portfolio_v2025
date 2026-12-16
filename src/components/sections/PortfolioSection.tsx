@@ -1,73 +1,76 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { getFlowerSize } from '@/helpers/getFlowerSize';
-import { flowerConfigs } from '@/lib/portfolioFlowerConfigs';
-import { usePortfolioAnimation } from '@/hooks/usePortfolioAnimation';
-import Flower from '../Flower';
-import FlowingMenu from '../FlowingMenu';
+'use client';
+import React, { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useProjectMoreAnimation } from '@/hooks/useProjectMoreAnimation';
+import { useSectionUnfold } from '@/hooks/useSectionUnfold';
+import { projectIndex } from '@/lib/projectIndex';
+import { navigateTo } from '@/helpers/navigateTo';
+import SectionHeader from '../projectSections/SectionHeader';
+import MoreRow from '../projectSections/MoreRow';
+import ProjectStage from '../projects/ProjectStage';
 
-const PortfolioSection = ({
-  portfolioSectionRef,
-}: {
-  portfolioSectionRef: React.RefObject<HTMLDivElement | null>;
-}) => {
-  const titleRef = useRef<HTMLDivElement>(null);
-  const flowerRefs = useRef<HTMLDivElement[]>([]);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const [isSmallScreen, setIsSmallScreen] = useState(false);
+const projects = projectIndex();
 
-  // Detect screen size for responsive flower sizes
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsSmallScreen(window.innerWidth < 640);
-    };
+// home project list with a big card of the last hovered project; it unfolds to full screen
+// (hooks/useSectionUnfold) and the rows slide in (hooks/useProjectMoreAnimation)
+const PortfolioSection = () => {
+  const router = useRouter();
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const peekRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [shown, setShown] = useState(0);
+  // the card follows a row only after a short hover, so sweeping the list doesn't flick through pictures
+  const settle = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(settle.current), []);
 
-    checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-    return () => window.removeEventListener('resize', checkScreenSize);
-  }, []);
+  useProjectMoreAnimation(sectionRef, listRef, peekRef, true);
+  useSectionUnfold(sectionRef);
 
-  usePortfolioAnimation({
-    titleRef,
-    flowerRefs,
-    menuRef,
-    sectionRef: portfolioSectionRef,
-  });
+  const open = (e: React.MouseEvent, link: string) => {
+    e.preventDefault();
+    navigateTo(link, router);
+  };
 
   return (
     <div
-      ref={portfolioSectionRef}
-      className='h-screen w-full flex flex-col min-[320px]:justify-center sm:justify-evenly gap-20 bg-neutral-900 relative'
+      id='projects'
+      ref={sectionRef}
+      className='relative flex min-h-dvh flex-col justify-center gap-8 overflow-hidden bg-neutral-100 px-[clamp(16px,6.5vw,96px)] pt-[10vh] pb-[12vh] text-neutral-900'
     >
-      {/* Title  */}
-      <div
-        ref={titleRef}
-        className='opacity-0 font-holtwood tracking-wide min-[320px]:text-5xl sm:text-7xl w-full text-center z-10'
-      >
-        projects
-      </div>
-
-      {/* Flowers with staggered positions */}
-      {flowerConfigs.map(({ variant, position }, i) => (
+      <SectionHeader
+        eyebrow='Selected work'
+        title='Projects'
+        note='Things I have built, at work and for myself. Pick one to read its story.'
+        tone='light'
+      />
+      <div className='grid items-center gap-[4vw] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] lg:items-stretch'>
+        <ProjectStage projects={projects} on={shown} onOpen={open} />
+        {/* the rows reach the right edge, so their color does too */}
         <div
-          key={i}
-          ref={(el) => {
-            if (el) flowerRefs.current[i] = el;
-          }}
-          className={`absolute z-0 scale-0 opacity-0 ${position}`}
+          ref={listRef}
+          className='invisible relative -mx-[clamp(16px,6.5vw,96px)] lg:ml-0'
+          onPointerLeave={() => setHovered(null)}
         >
-          <Flower
-            variant={variant}
-            size={getFlowerSize({ i, isSmallScreen })}
-            delay={0}
-            draggable
-            opacity
+          <span
+            data-more-line
+            className='absolute inset-x-0 top-0 h-px bg-neutral-300'
           />
+          {projects.map((project, i) => (
+            <MoreRow
+              key={project.link}
+              project={project}
+              on={hovered === i}
+              short
+              onEnter={() => {
+                setHovered(i);
+                window.clearTimeout(settle.current);
+                settle.current = window.setTimeout(() => setShown(i), 120);
+              }}
+              onOpen={(e) => open(e, project.link)}
+            />
+          ))}
         </div>
-      ))}
-
-      {/* FlowingMenu with initial offset */}
-      <div className='h-[65vh] translate-y-48 opacity-0' ref={menuRef}>
-        <FlowingMenu />
       </div>
     </div>
   );
